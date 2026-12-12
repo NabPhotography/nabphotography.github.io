@@ -48,7 +48,458 @@
   @font-face{font-family:Lalezar;src:url('./Lalezar-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
   h1,h2,h3,.btn,.brand{font-family:Lalezar,Tahoma,Arial,sans-serif}
   .social-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.social-links a{width:43px;height:43px;border-radius:12px;background:#242429;border:1px solid #45454d;display:inline-flex;align-items:center;justify-content:center;transition:.2s}.social-links a:hover{transform:translateY(-3px);border-color:var(--red)}.social-links svg{width:23px;height:23px;display:block}.social-links .ig{color:#e6683c}.social-links .tg{color:#29a9eb}
-  </style>
+  
+/* ===== NAB PHOTOGRAPHY | LUXURY RESPONSIVE DESIGN ===== */
+
+:root {
+  --bg: #090909;
+  --panel: #151515;
+  --gold: #d8b568;
+  --red: #d92332;
+  --white: #faf8f3;
+  --line: #393126;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #211811 0%, #090909 55%);
+  color: var(--white);
+}
+
+.container {
+  width: min(1180px, 92%);
+}
+
+header {
+  background: rgba(9,9,9,.94);
+  border-bottom: 1px solid rgba(216,181,104,.3);
+  box-shadow: 0 8px 30px #0008;
+}
+
+.nav {
+  min-height: 82px;
+  padding: 12px 0;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: linear-gradient(145deg,#292016,#090909);
+  box-shadow: 0 0 18px #d8b56822;
+}
+
+.brand {
+  font-size: 19px;
+}
+
+nav {
+  gap: 20px;
+}
+
+nav a {
+  transition: color .25s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.lang-switch button {
+  border-radius: 20px;
+  padding: 6px 12px;
+  border-color: #806a40;
+}
+
+.lang-switch button.active {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn {
+  border-radius: 10px;
+  background: linear-gradient(135deg,#ed3444,#a90f20);
+  border: 1px solid #ef5965;
+  box-shadow: 0 5px 18px #d9233230;
+  transition: .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px #d9233255;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.hero {
+  padding: 85px 0;
+  background:
+    radial-gradient(ellipse at 80% 20%,#6c451b30,transparent 40%),
+    radial-gradient(ellipse at 10% 80%,#74151e35,transparent 42%),
+    #0b0b0b;
+}
+
+.hero-grid {
+  gap: 55px;
+}
+
+.hero h1 {
+  line-height: 1.35;
+  text-shadow: 0 5px 25px #000;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: .5px;
+}
+
+.hero p {
+  line-height: 2.1;
+}
+
+.hero-cover {
+  min-height: 400px;
+  border: 1px solid #a98a4d;
+  border-radius: 24px;
+  box-shadow: 0 20px 55px #0009, 0 0 30px #d8b56812;
+}
+
+.hero-cover:after {
+  background: linear-gradient(0deg,#050505d9,transparent 75%);
+}
+
+.hero-cover .cover-caption {
+  right: 25px;
+  bottom: 24px;
+}
+
+section {
+  padding: 82px 0;
+}
+
+.section-head {
+  margin-bottom: 40px;
+}
+
+.section-head h2 {
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.section-head p {
+  line-height: 2;
+}
+
+.cards {
+  gap: 22px;
+}
+
+.card {
+  background: linear-gradient(145deg,#1b1b1b,#101010);
+  border: 1px solid #55452b;
+  border-radius: 19px;
+  box-shadow: 0 12px 30px #0005;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 38px #0009;
+}
+
+.product-art {
+  height: 205px;
+  background:
+    radial-gradient(circle at 50% 45%,#543b20,#211915 55%,#111);
+  border-bottom: 1px solid #55452b;
+}
+
+.card-body {
+  padding: 21px;
+}
+
+.card h3 {
+  color: var(--white);
+  font-size: 19px;
+}
+
+.card p {
+  line-height: 2;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.card .btn {
+  min-height: 45px;
+}
+
+.service {
+  background: linear-gradient(145deg,#1c1a17,#101010);
+  border: 1px solid #423827;
+  border-radius: 17px;
+  transition: .25s;
+}
+
+.service:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.service span {
+  color: var(--gold);
+}
+
+.gallery-note {
+  border: 1px dashed var(--gold);
+  background: #17130e;
+  line-height: 2.2;
+}
+
+.about {
+  background:
+    radial-gradient(ellipse at 80% 50%,#60451b20,transparent 45%),
+    #111;
+  border-block: 1px solid #493a25;
+}
+
+.about h2 {
+  color: var(--gold);
+}
+
+.visual {
+  border: 1px solid #8b7040;
+  box-shadow: 0 15px 35px #0008;
+}
+
+.contact-box {
+  background: linear-gradient(145deg,#1b1915,#101010);
+  border: 1px solid #69532f;
+  border-radius: 18px;
+}
+
+.contact-box h3 {
+  color: var(--gold);
+}
+
+footer {
+  background: #070707;
+  border-top: 1px solid #59472a;
+  padding: 32px 0;
+}
+
+.social-links a {
+  border-color: #5d4b30;
+  background: #171512;
+}
+
+.floating {
+  box-shadow: 0 8px 25px #000a, 0 0 15px #d8b56822;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .nav {
+    gap: 12px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .hero-cover {
+    min-height: 320px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 28px, 560px);
+  }
+
+  .nav {
+    min-height: auto;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  header .nav > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  header .nav > div > .social-links {
+    display: none;
+  }
+
+  .lang-switch button {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  header .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 43px 0 38px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px,9vw,45px);
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-cover {
+    min-height: 260px;
+    border-radius: 18px;
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-actions .btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  section {
+    padding: 53px 0;
+  }
+
+  .section-head {
+    margin-bottom: 25px;
+  }
+
+  .section-head h2 {
+    font-size: 27px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .product-art {
+    height: 145px;
+    font-size: 48px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .price {
+    font-size: 12px;
+  }
+
+  .card .btn {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+
+  .services {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+  }
+
+  .service {
+    padding: 15px;
+  }
+
+  .service b {
+    font-size: 14px;
+  }
+
+  .service small {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .contact-box {
+    padding: 18px;
+  }
+
+  .floating {
+    bottom: 14px;
+    left: 12px;
+    padding: 11px 14px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .cards,
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+</style>
 </head>
 <body>
 <header>
