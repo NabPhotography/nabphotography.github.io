@@ -121,6 +121,12 @@
     </div>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<script>
+(async()=>{if(!window.supabase||!window.NAB_SUPABASE_URL||window.NAB_SUPABASE_URL.includes('YOUR_'))return;try{const sb=window.supabase.createClient(window.NAB_SUPABASE_URL,window.NAB_SUPABASE_ANON_KEY);const {data:products}=await sb.from('products').select('*').order('sort_order').order('created_at',{ascending:false});if(products&&products.length){const wrap=document.querySelector('#shop .cards');wrap.innerHTML=products.map(p=>`<article class="card">${p.image_url?`<img src="${p.image_url}" alt="${p.title}" style="width:100%;height:190px;object-fit:cover">`:'<div class="product-art">🎁</div>'}<div class="card-body"><h3>${esc(p.title)}</h3><p>${esc(p.description||'')}</p><div class="price">${esc(p.price_label||'برای قیمت پیام دهید')}</div><a class="btn" href="https://wa.me/93795105115?text=${encodeURIComponent('سلام، درباره '+p.title+' معلومات می‌خواهم.')} ">استعلام و سفارش</a></div></article>`).join('')}
+const {data:media}=await sb.from('media').select('*').order('created_at',{ascending:false});if(media&&media.length){const g=document.querySelector('#gallery .gallery-note');g.outerHTML='<div class="cards" id="liveGallery">'+media.map(m=>`<article class="card">${m.media_type==='video'?`<video src="${m.media_url}" controls playsinline style="width:100%;max-height:320px;background:#000"></video>`:`<img src="${m.media_url}" alt="${esc(m.title)}" style="width:100%;height:240px;object-fit:cover">`}<div class="card-body"><h3>${esc(m.title||'نمونه‌کار عکاسی ناب')}</h3><p>${esc(m.description||'')}</p></div></article>`).join('')+'</div>'}
+}catch(e){console.warn('NAB dynamic content:',e)}})();function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
 <footer><div class="container">© عکاسی ناب | Nab Photography — هرات، افغانستان</div></footer>
 <a class="btn floating" href="https://wa.me/93795105115">واتساپ</a>
 </body>
