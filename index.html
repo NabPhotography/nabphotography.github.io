@@ -31,6 +31,25 @@
   @font-face{font-family:Lalezar;src:url('./Lalezar-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
   h1,h2,h3,.btn,.brand{font-family:Lalezar,Tahoma,Arial,sans-serif}
   html[dir="ltr"] body{font-family:Arial,Tahoma,sans-serif}html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] .btn,html[dir="ltr"] .brand{font-family:Arial,Tahoma,sans-serif}
+
+  /* Homepage expansion */
+  .category-strip{padding:34px 0 52px;background:#0b0c0e;border-bottom:1px solid var(--line)}
+  .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .category-tile{display:flex;align-items:center;gap:13px;padding:18px 16px;border:1px solid #3b3326;border-radius:14px;background:linear-gradient(145deg,#1b1b1d,#101114);transition:.25s;min-height:92px}
+  .category-tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 28px #0005}
+  .category-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:13px;background:#d8b56b16;color:var(--gold2);font-size:24px}
+  .category-tile b{display:block;color:#f6f1e8;font-size:15px}.category-tile small{display:block;color:var(--muted);font-size:11px;line-height:1.6}
+  .featured{background:linear-gradient(180deg,#0b0c0e,#111216);border-block:1px solid #d8b56b18}
+  .featured .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .featured-empty{padding:24px;border:1px dashed #80683e;border-radius:14px;text-align:center;color:var(--muted)}
+  .trust-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+  .trust-item{padding:20px;border:1px solid #39332a;border-radius:14px;background:#151619;text-align:center}.trust-item strong{display:block;color:var(--gold2);font-size:16px}.trust-item span{color:var(--muted);font-size:12px}
+  .reviews{background:radial-gradient(ellipse at 85% 45%,#7a1b2920,transparent 40%),#0c0d0f;border-block:1px solid var(--line)}
+  .review-invite{max-width:760px;margin:auto;text-align:center;padding:34px 28px;border:1px solid rgba(216,181,107,.38);border-radius:18px;background:linear-gradient(145deg,#1b1a19,#111216);box-shadow:var(--shadow)}
+  .review-stars{color:var(--gold);font-size:25px;letter-spacing:7px}.review-invite h3{font-size:24px;color:#fff;margin:8px 0}.review-invite p{color:var(--muted);margin:0 auto 18px;max-width:560px}
+  @media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.category-grid,.featured .cards,.trust-row{grid-template-columns:1fr}.category-tile{min-height:78px}.review-invite{padding:26px 18px}}
+
   </style>
 </head>
 <body>
@@ -55,6 +74,15 @@
     </div>
   </section>
 
+  <section class="category-strip" aria-label="دسته‌بندی خدمات">
+    <div class="container category-grid">
+      <a class="category-tile" href="#shop"><span class="category-icon">🖨️</span><span><b id="catPrintTitle">چاپ و محصولات</b><small id="catPrintDesc">چاپ عکس و محصولات سفارشی</small></span></a>
+      <a class="category-tile" href="#shop"><span class="category-icon">🎁</span><span><b id="catGiftTitle">هدایای شخصی‌سازی‌شده</b><small id="catGiftDesc">هدیه با عکس و نام دلخواه</small></span></a>
+      <a class="category-tile" href="#services"><span class="category-icon">📸</span><span><b id="catPhotoTitle">عکاسی پرسنلی</b><small id="catPhotoDesc">عکس‌های واضح و معیاری</small></span></a>
+      <a class="category-tile" href="#services"><span class="category-icon">📄</span><span><b id="catDocTitle">خدمات ثبت‌نام</b><small id="catDocDesc">راهنمایی و ثبت درخواست‌ها</small></span></a>
+    </div>
+  </section>
+
   <section id="shop">
     <div class="container">
       <div class="section-head"><h2>فروشگاه ناب</h2><p>هدیه‌ای خاص با عکس، نام یا طرح دلخواه شما</p></div>
@@ -66,6 +94,14 @@
         <article class="card"><div class="product-art">✨</div><div class="card-body"><h3>چاپ عکس روی فلز</h3><p>یک انتخاب متفاوت برای هدیه و دکور.</p><div class="price">برای قیمت پیام دهید</div><a class="btn" href="https://wa.me/93795105115">استعلام و سفارش</a></div></article>
         <article class="card"><div class="product-art">🎁</div><div class="card-body"><h3>هدایای شخصی‌سازی‌شده</h3><p>هدیه‌هایی با عکس، نام و پیام اختصاصی شما.</p><div class="price">با ما تماس بگیرید</div><a class="btn" href="https://wa.me/93795105115">استعلام و سفارش</a></div></article>
       </div>
+    </div>
+  </section>
+
+  <section id="featured" class="featured">
+    <div class="container">
+      <div class="section-head"><h2 id="featuredTitle">محصولات ویژه</h2><p id="featuredDesc">چند انتخاب محبوب از محصولات عکاسی ناب</p></div>
+      <div class="cards" id="featuredCards"><div class="featured-empty" id="featuredEmpty">محصولات پس از بارگذاری از فروشگاه نمایش داده می‌شوند.</div></div>
+      <div style="text-align:center;margin-top:26px"><a class="btn outline" href="#shop" id="featuredMore">دیدن همه محصولات</a></div>
     </div>
   </section>
 
@@ -95,6 +131,18 @@
       <div><h2>درباره عکاسی ناب</h2><p id="aboutText">عکاسی ناب در هرات با تمرکز بر خدمات عکاسی، چاپ و هدایای شخصی‌سازی‌شده فعالیت می‌کند. هدف ما ارائه خدمات قابل اعتماد و کمک به ماندگارشدن خاطره‌های شماست.</p><a class="btn" href="https://wa.me/93795105115">با ما در تماس باشید</a></div>
       <div class="visual" style="min-height:230px"><div style="text-align:center"><div style="font-size:64px;color:#e32636;font-weight:900">NAB</div><div style="letter-spacing:4px;font-size:12px;direction:ltr">PHOTOGRAPHY & PRINT</div></div></div>
     </div>
+    <div class="container trust-row">
+      <div class="trust-item"><strong id="trustOneTitle">سفارش مطابق سلیقه شما</strong><span id="trustOneDesc">عکس، نام و طرح دلخواه شما</span></div>
+      <div class="trust-item"><strong id="trustTwoTitle">خدمات در یک‌جا</strong><span id="trustTwoDesc">عکاسی، چاپ و هدایای شخصی</span></div>
+      <div class="trust-item"><strong id="trustThreeTitle">ارتباط مستقیم</strong><span id="trustThreeDesc">پاسخ‌گویی و ثبت سفارش در واتساپ</span></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <div class="section-head"><h2 id="reviewsTitle">نظر مشتریان</h2><p id="reviewsDesc">تجربه شما به بهترشدن خدمات ما کمک می‌کند.</p></div>
+      <div class="review-invite"><div class="review-stars" aria-hidden="true">★★★★★</div><h3 id="reviewInviteTitle">تجربه‌تان را با ما شریک سازید</h3><p id="reviewInviteText">اگر از خدمات عکاسی ناب استفاده کرده‌اید، خوشحال می‌شویم نظر و پیشنهادتان را با ما در میان بگذارید. نظرهای واقعی مشتریان به‌زودی در همین بخش نمایش داده می‌شود.</p><a class="btn" id="reviewButton" href="https://wa.me/93795105115?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D9%86%D8%B8%D8%B1%D9%85%20%D8%B1%D8%A7%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B4%D9%85%D8%A7%20%D8%A8%D9%81%D8%B1%D8%B3%D8%AA%D9%85.">ثبت نظر در واتساپ</a></div>
+    </div>
   </section>
 
   <section id="contact">
@@ -115,7 +163,14 @@ fa:{nav:['خانه','فروشگاه','خدمات','نمونه‌کارها','د�
 ps:{nav:['کور','پلورنځی','خدمتونه','د کارونو بېلګې','زموږ په اړه','اړیکه'],order:'په واټساپ فرمایش',tag:'په هرات کې د عکاسۍ او چاپ خدمتونه',hero:'خپلې خاطرې<br><span>تلپاتې</span> کړئ.',heroDesc:'په ناب عکاسۍ کې ستاسو خوښې انځورونه او ډیزاینونه په ښکلو چاپونو او ځانګړو ډالیو بدلېږي؛ د عکاسۍ، چاپ او ډیزاین خدمتونه وړاندې کوو.',view:'محصولات وګورئ',contact:'اړیکه ونیسئ',shopTitle:'د ناب پلورنځی',shopDesc:'ستاسو د خوښې انځور، نوم یا ډیزاین سره ځانګړې ډالۍ',servicesTitle:'د ناب عکاسۍ خدمتونه',servicesDesc:'له انځور اخیستلو تر چاپ او چمتو کولو پورې',galleryTitle:'د کارونو بېلګې',galleryDesc:'د ناب عکاسۍ د محصولاتو او چاپونو بېلګې',galleryEmpty:'ډېر ژر به د مګ، کمیس، موبایل پوښ، شاستي او فلزي چاپ انځورونه دلته خپاره شي.',aboutTitle:'د ناب عکاسۍ په اړه',aboutText:'ناب عکاسي په هرات کې د عکاسۍ، چاپ او شخصي ډالیو په برخه کې فعالیت کوي. زموږ موخه د باور وړ خدمتونو وړاندې کول او ستاسو خاطرې تلپاتې کول دي.',contactTitle:'له موږ سره اړیکه',contactDesc:'د فرمایش، بیې او لارښوونې لپاره پیغام راولېږئ.',contactInfo:'د اړیکې معلومات',hours:'کاري وخت او فرمایش',hoursDesc:'د موجودۍ، بیې او فرمایش د چمتو کېدو وخت لپاره له موږ سره اړیکه ونیسئ.',wa:'په واټساپ پیغام',call:'مستقیم زنګ',footer:'© ناب عکاسي | NAB Photography — هرات، افغانستان',floating:'واټساپ',address:'هرات، د عراق بازار، د تانده منځ، د چهار سوق پر لور، ۲۸۶-۴ شمېره',services:[['شخصي عکسونه','شخصي عکسونه او د عکس چاپ خدمتونه'],['د چاپ خدمتونه','د عکس چاپ، کاپي او نور چاپي کارونه'],['ډیزاین او چمتو کول','د CV، لوګو او چاپي توکو ډیزاین'],['آنلاین نوملیکنه','د اسنادو د خدمتونو لارښوونه او غوښتنلیک'],['د برېښنايي تذکرې خدمتونه','د فورم ثبت او اړوند خدمتونه'],['د ویزې نوملیکنه','د اوسنیو شرایطو له مخې معلومات او غوښتنلیک']],fallback:[['پر مګ چاپ','سرامیکي او حرارتي مګ د عکس، نوم او خوښې لیکنې سره.','له ۱۹۹ افغانۍ'],['پر کمیس چاپ','د خوښې انځور، ډیزاین او لیکنې چاپ پر کمیس.','لویان ۳۰۰ | ماشومان ۲۰۰ افغانۍ'],['د موبایل ځانګړی پوښ','پر موبایل پوښ د خوښې عکس او ډیزاین چاپ.','چاپ له ۹۹ افغانۍ'],['پر شاستي عکس چاپ','د کور او کارځای لپاره د یادګار انځورونه.','د بیې لپاره پیغام وکړئ'],['پر فلز عکس چاپ','د ډالۍ او سینګار لپاره ځانګړی انتخاب.','د بیې لپاره پیغام وکړئ'],['ځانګړې ډالۍ','ستاسو د عکس، نوم او ځانګړي پیغام سره ډالۍ.','اړیکه ونیسئ']]},
 en:{nav:['Home','Store','Services','Portfolio','About','Contact'],order:'Order on WhatsApp',tag:'Photography and printing services in Herat',hero:'Make your memories<br><span>last forever</span>.',heroDesc:'At Nab Photography, your favorite photos and designs become beautiful prints and personalized gifts. We offer photography, printing and design services.',view:'View Products',contact:'Contact Us',shopTitle:'Nab Store',shopDesc:'A special gift with your favorite photo, name or design',servicesTitle:'Nab Photography Services',servicesDesc:'From capturing images to printing and preparation',galleryTitle:'Portfolio Gallery',galleryDesc:'Real examples of Nab Photography products and prints',galleryEmpty:'Photos of mugs, T-shirts, phone cases, canvas prints and metal prints will appear here soon.',aboutTitle:'About Nab Photography',aboutText:'Nab Photography is based in Herat and focuses on photography, printing and personalized gifts. Our goal is to provide reliable service and help make your memories last.',contactTitle:'Contact Us',contactDesc:'Message us for orders, prices and assistance.',contactInfo:'Contact Information',hours:'Hours and Orders',hoursDesc:'Contact us directly for availability, prices and order preparation times.',wa:'Message on WhatsApp',call:'Call Directly',footer:'© Nab Photography — Herat, Afghanistan',floating:'WhatsApp',address:'Herat, Iraq Bazaar, Tanda Center toward Chahar Suq, Plaque 286-4',services:[['ID Photography','ID photos and photo printing services'],['Printing Services','Photo printing, photocopying and print services'],['Design and Preparation','CV, logo and print material design'],['Online Registration','Guidance and applications for document services'],['Electronic Tazkira Services','Form registration and related services'],['Visa Registration','Information and applications based on current conditions']],fallback:[['Custom Mug Printing','Ceramic and thermal mugs with your photo, name or message.','From 199 AFN'],['Custom T-Shirt Printing','Print your favorite design, photo or text on a T-shirt.','Adults 300 | Kids 200 AFN'],['Custom Phone Case','Print your favorite photo or design on a phone case.','Printing from 99 AFN'],['Photo on Canvas','Memorable images for your home or workplace.','Message for price'],['Metal Photo Printing','A distinctive choice for gifts and decoration.','Message for price'],['Personalized Gifts','Gifts with your photo, name and personal message.','Contact us']]}
 };
+const homeCopy={
+fa:{catPrintTitle:'چاپ و محصولات',catPrintDesc:'چاپ عکس و محصولات سفارشی',catGiftTitle:'هدایای شخصی‌سازی‌شده',catGiftDesc:'هدیه با عکس و نام دلخواه',catPhotoTitle:'عکاسی پرسنلی',catPhotoDesc:'عکس‌های واضح و معیاری',catDocTitle:'خدمات ثبت‌نام',catDocDesc:'راهنمایی و ثبت درخواست‌ها',featuredTitle:'محصولات ویژه',featuredDesc:'چند انتخاب محبوب از محصولات عکاسی ناب',featuredMore:'دیدن همه محصولات',featuredEmpty:'محصولات پس از بارگذاری از فروشگاه نمایش داده می‌شوند.',trustOneTitle:'سفارش مطابق سلیقه شما',trustOneDesc:'عکس، نام و طرح دلخواه شما',trustTwoTitle:'خدمات در یک‌جا',trustTwoDesc:'عکاسی، چاپ و هدایای شخصی',trustThreeTitle:'ارتباط مستقیم',trustThreeDesc:'پاسخ‌گویی و ثبت سفارش در واتساپ',reviewsTitle:'نظر مشتریان',reviewsDesc:'تجربه شما به بهترشدن خدمات ما کمک می‌کند.',reviewInviteTitle:'تجربه‌تان را با ما شریک سازید',reviewInviteText:'اگر از خدمات عکاسی ناب استفاده کرده‌اید، خوشحال می‌شویم نظر و پیشنهادتان را با ما در میان بگذارید. نظرهای واقعی مشتریان به‌زودی در همین بخش نمایش داده می‌شود.',reviewButton:'ثبت نظر در واتساپ'},
+ps:{catPrintTitle:'چاپ او محصولات',catPrintDesc:'د عکس چاپ او ځانګړي محصولات',catGiftTitle:'شخصي ډالۍ',catGiftDesc:'ستاسو د عکس او نوم سره ډالۍ',catPhotoTitle:'شخصي عکاسي',catPhotoDesc:'روښانه او معیاري عکسونه',catDocTitle:'د نوملیکنې خدمتونه',catDocDesc:'لارښوونه او د غوښتنلیک ثبت',featuredTitle:'ځانګړي محصولات',featuredDesc:'د ناب عکاسۍ څو خوښ شوي محصولات',featuredMore:'ټول محصولات وګورئ',featuredEmpty:'محصولات به له پلورنځي څخه تر بارېدو وروسته ښکاره شي.',trustOneTitle:'ستاسو د خوښې مطابق فرمایش',trustOneDesc:'ستاسو عکس، نوم او ډیزاین',trustTwoTitle:'ټول خدمتونه په یوه ځای کې',trustTwoDesc:'عکاسي، چاپ او شخصي ډالۍ',trustThreeTitle:'مستقیمه اړیکه',trustThreeDesc:'په واټساپ کې ځواب او فرمایش',reviewsTitle:'د پېرودونکو نظرونه',reviewsDesc:'ستاسو تجربه زموږ د خدمتونو په ښه کولو کې مرسته کوي.',reviewInviteTitle:'خپله تجربه راسره شریکه کړئ',reviewInviteText:'که تاسو د ناب عکاسۍ خدمتونه کارولي وي، ستاسو نظر او وړاندیزونه راته ارزښت لري. د پېرودونکو رښتیني نظرونه به ډېر ژر په همدې برخه کې خپاره شي.',reviewButton:'په واټساپ کې نظر ولیکئ'},
+en:{catPrintTitle:'Printing & Products',catPrintDesc:'Photo printing and custom products',catGiftTitle:'Personalized Gifts',catGiftDesc:'Gifts with your photo or name',catPhotoTitle:'Portrait Photography',catPhotoDesc:'Clear, standard ID photos',catDocTitle:'Registration Services',catDocDesc:'Guidance and application support',featuredTitle:'Featured Products',featuredDesc:'Popular picks from Nab Photography',featuredMore:'View All Products',featuredEmpty:'Products will appear here after loading from the store.',trustOneTitle:'Made to Your Taste',trustOneDesc:'Your photo, name and design',trustTwoTitle:'Services in One Place',trustTwoDesc:'Photography, printing and personal gifts',trustThreeTitle:'Direct Contact',trustThreeDesc:'Support and orders through WhatsApp',reviewsTitle:'Customer Feedback',reviewsDesc:'Your experience helps us improve our service.',reviewInviteTitle:'Share Your Experience',reviewInviteText:'If you have used Nab Photography services, we would love to hear your feedback and suggestions. Genuine customer reviews will appear here soon.',reviewButton:'Send Feedback on WhatsApp'}
+};
+function syncFeaturedCards(){const target=document.getElementById('featuredCards'),source=document.querySelectorAll('#shop .cards .card');if(!target)return;const empty=document.getElementById('featuredEmpty');if(!source.length){if(empty)empty.style.display='block';return;}target.innerHTML='';Array.from(source).slice(0,3).forEach(card=>target.appendChild(card.cloneNode(true)));}
 function applyLanguage(lang){const t=translations[lang]||translations.fa;currentLang=lang;localStorage.setItem('nab-language',lang);document.documentElement.lang=lang==='fa'?'fa':lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+const home=homeCopy[lang]||homeCopy.fa;Object.entries(home).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value});
 const nav=document.querySelectorAll('header nav a');t.nav.forEach((v,i)=>{if(nav[i])nav[i].textContent=v});
 const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value}};
 put('header .nav > div .btn',t.order);put('#siteTagline',t.tag);put('#heroTitle',t.hero,true);put('#heroDescription',t.heroDesc);put('.hero-actions .btn:first-child',t.view);put('.hero-actions .btn:last-child',t.contact);
@@ -125,6 +180,7 @@ const gallery=document.querySelector('#gallery .gallery-note');if(gallery)galler
 const contactBoxes=document.querySelectorAll('#contact .contact-box');if(contactBoxes[0]){const h=contactBoxes[0].querySelector('h3'),btn=contactBoxes[0].querySelector('.btn');if(h)h.textContent=t.contactInfo;if(btn)btn.textContent=t.wa}if(contactBoxes[1]){const h=contactBoxes[1].querySelector('h3'),p=contactBoxes[1].querySelector('p'),btn=contactBoxes[1].querySelector('.btn');if(h)h.textContent=t.hours;if(p)p.textContent=t.hoursDesc;if(btn)btn.textContent=t.call}
 put('footer .container',t.footer);put('body > .floating',t.floating);put('#siteAddress',t.address);
 const cards=document.querySelectorAll('#shop .cards .card');t.fallback.forEach((item,i)=>{if(cards[i]){const h=cards[i].querySelector('h3'),p=cards[i].querySelector('p'),price=cards[i].querySelector('.price'),btn=cards[i].querySelector('.btn');if(h)h.textContent=item[0];if(p)p.textContent=item[1];if(price)price.textContent=item[2];if(btn)btn.textContent=lang==='fa'?'استعلام و سفارش':lang==='ps'?'بیه او فرمایش':'Price & Order'}});
+syncFeaturedCards();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{applyLanguage(b.dataset.lang)}));applyLanguage(currentLang);
 async function loadCovers(sb){const {data}=await sb.from('site_covers').select('*').eq('is_active',true).order('sort_order');if(!data?.length)return;const box=document.getElementById('heroCovers');box.innerHTML=data.map((c,i)=>`<img src="${esc(c.image_url)}" class="${i===0?'active':''}" alt="${esc(c.title||'Nab Photography cover')}">`).join('')+'<div class="cover-caption"><strong class="gold-line">NAB PHOTOGRAPHY</strong><div>Photography • Printing • Personalized Gifts</div></div>';let i=0;if(data.length>1)setInterval(()=>{const imgs=box.querySelectorAll('img');imgs[i].classList.remove('active');i=(i+1)%imgs.length;imgs[i].classList.add('active')},3000)}
@@ -149,10 +205,12 @@ async function loadCovers(sb){const {data}=await sb.from('site_covers').select('
   await loadCovers(sb);
   const {data:products}=await sb.from('products').select('*').order('sort_order').order('created_at',{ascending:false});
   if(products){const wrap=document.querySelector('#shop .cards');if(wrap)wrap.innerHTML=products.map(p=>`<article class="card" onclick="location.href='product.html?id=${encodeURIComponent(p.id)}'" style="cursor:pointer">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.title)}" style="width:100%;height:190px;object-fit:cover">`:'<div class="product-art">🎁</div>'}<div class="card-body"><h3>${esc(currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title)}</h3><p>${esc(currentLang==='ps'?(p.description_ps||p.description||''):currentLang==='en'?(p.description_en||p.description||''):(p.description||''))}</p><div class="price">${esc(p.price_label||'برای قیمت پیام دهید')}</div><a class="btn" href="https://wa.me/${(settings?.whatsapp||'93795105115').replace(/[^\d]/g,'')}?text=${encodeURIComponent('سلام، درباره '+p.title+' معلومات می‌خواهم.')}">${currentLang==='ps'?'بیه او فرمایش':currentLang==='en'?'Price & Order':'استعلام و سفارش'}</a></div></article>`).join('')}
+  syncFeaturedCards();
   const {data:media}=await sb.from('media').select('*').order('created_at',{ascending:false});
   if(media){const g=document.querySelector('#gallery .gallery-note');if(g)g.outerHTML=media.length?'<div class="cards" id="liveGallery">'+media.map(m=>`<article class="card">${m.media_type==='video'?`<video src="${esc(m.media_url)}" controls playsinline style="width:100%;max-height:320px;background:#000"></video>`:`<img src="${esc(m.media_url)}" alt="${esc(m.title)}" style="width:100%;height:240px;object-fit:cover">`}<div class="card-body"><h3>${esc(m.title||'نمونه‌کار عکاسی ناب')}</h3><p>${esc(m.description||'')}</p></div></article>`).join('')+'</div>':'<div class="gallery-note">هنوز نمونه‌کاری منتشر نشده است.</div>'}
  }catch(e){console.warn('NAB dynamic content:',e)}
 })();
+syncFeaturedCards();
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
 <footer><div class="container">© عکاسی ناب | Nab Photography — هرات، افغانستان</div></footer>
