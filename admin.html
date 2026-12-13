@@ -18,10 +18,13 @@ label{display:block;margin:10px 0 4px;font-size:13px}
 input,textarea,button{font:inherit}
 input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#101014;color:#fff}
 textarea{min-height:70px}
+input[type=file]{padding:9px}
+input[type=checkbox]{width:20px;height:20px}
 .btn{border:0;border-radius:9px;background:var(--red);color:#fff;padding:9px 15px;font-weight:bold;cursor:pointer;margin:5px 2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#38383f}.danger{background:#92202b}
 .hidden{display:none!important}
-.msg{padding:10px;border-radius:8px;background:#29292f;color:#ddd;margin:10px 0}
+.msg{padding:10px;border-radius:8px;background:#29292f;color:#ddd;margin:10px 0;overflow-wrap:anywhere}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:220px}
 .item{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
 .item img,.item video{width:76px;height:68px;object-fit:cover;border-radius:8px;background:#111}
@@ -30,11 +33,15 @@ textarea{min-height:70px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .tabs button{background:#29292f}.tabs button.active{background:var(--red)}
 .tab{display:none}.tab.active{display:block}
-.inline{display:flex;gap:8px;align-items:center}.inline input{width:auto}
+.inline{display:flex;gap:8px;align-items:center}
 .preview{max-width:130px;max-height:100px;object-fit:contain;margin-top:8px}
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .photo-card{border:1px solid #38383f;border-radius:12px;padding:12px;margin:12px 0;background:#121216}
-.photo-card img{width:100%;max-width:180px;height:120px;object-fit:cover;border-radius:8px}
+.photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin:12px 0}
+.photo-gallery figure{margin:0;position:relative;background:#202026;border-radius:10px;padding:6px;min-width:0}
+.photo-gallery img{width:100%;height:115px;object-fit:cover;border-radius:7px}
+.photo-gallery button{width:100%;margin:5px 0 0;padding:5px;font-size:12px}
+.photo-gallery figcaption{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:600px){.box{padding:14px}.wrap{margin:12px auto}}
 @font-face{font-family:Lalezar;src:url('./Lalezar-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
@@ -182,11 +189,9 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 <div id="reviewsAdminList" class="muted">در حال بارگذاری…</div>
 </div>
 
-<!-- بخش جدید عکس‌های چوکاتی -->
 <div id="framed" class="tab box">
 <h2>مدیریت عکس‌های چوکاتی</h2>
-<p class="muted">اندازه‌ها و قیمت‌های چاپ عکس را اینجا مدیریت کن. این بخش مستقل از محصولات دیگر است.</p>
-
+<p class="muted">برای هر اندازه می‌توانی چند عکس نمونه قاب اضافه کنی. هنگام ویرایش، عکس‌های قبلی حفظ می‌شوند.</p>
 <input type="hidden" id="framedEditId">
 
 <label>نام یا اندازه عکس</label>
@@ -205,14 +210,16 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 <div><label>قیمت چاپ روی شاسی</label><input id="framedShasi" type="number" min="0" step="any" placeholder="قیمت شاسی"></div>
 </div>
 
-<label>عکس نمونه قاب (اختیاری)</label>
-<input id="framedImage" type="file" accept="image/jpeg,image/png,image/webp">
-<img id="framedPreview" class="preview hidden">
+<label>عکس‌های نمونه قاب (حداقل امکان انتخاب ۳ عکس یا بیشتر)</label>
+<input id="framedImages" type="file" multiple accept="image/jpeg,image/png,image/webp">
+<p class="muted">می‌توانی هم‌زمان چند عکس انتخاب کنی. در ویرایش، عکس‌های جدید به عکس‌های قبلی اضافه می‌شوند.</p>
+<div id="framedNewPreview" class="photo-gallery"></div>
+<div id="framedExistingPhotos"></div>
 
 <div class="row">
 <div><label>ترتیب نمایش</label><input id="framedOrder" type="number" value="100"></div>
 <div style="display:flex;align-items:center;gap:8px;padding-top:25px">
-<input id="framedActive" type="checkbox" checked style="width:20px;height:20px">
+<input id="framedActive" type="checkbox" checked>
 <label for="framedActive" style="margin:0">فعال باشد</label>
 </div>
 </div>
@@ -225,7 +232,6 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 <h2>اندازه‌ها و قیمت‌های ثبت‌شده</h2>
 <div id="framedList" class="muted">در حال بارگذاری…</div>
 </div>
-
 </section>
 </main>
 
@@ -235,7 +241,7 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 const $=id=>document.getElementById(id);
 let sb=null;
 const BUCKET='nab-media';
-const ADMIN_UID='021da5fa-6346-49d2-9a3e-eba153e3b8f4';
+const ADMIN_UID='021da5fa-6346-49d2-9a3e-eba153e3b8b4';
 
 function say(id,t){$(id).textContent=t;$(id).classList.remove('hidden')}
 function hide(id){$(id).classList.add('hidden')}
@@ -492,7 +498,77 @@ if(e1||e2)alert((e1||e2).message);
 await refreshLists();
 };
 
-/* وظائف بخش عکس‌های چوکاتی */
+/* مدیریت چند عکس برای هر اندازه */
+let framedCurrentImages=[];
+
+function normalizeFramedImages(row){
+let arr=Array.isArray(row.sample_images)?row.sample_images:[];
+arr=arr.filter(x=>x&&x.url).map(x=>({url:x.url,path:x.path||null}));
+if(!arr.length&&row.sample_image_url){
+arr.push({url:row.sample_image_url,path:row.sample_image_path||null});
+}
+return arr;
+}
+
+function renderFramedExisting(){
+const box=$('framedExistingPhotos');
+if(!framedCurrentImages.length){
+box.innerHTML='<p class="muted">هنوز عکسی برای این اندازه ثبت نشده است.</p>';
+return;
+}
+box.innerHTML='<p class="muted">عکس‌های ثبت‌شده فعلی — برای حذف هر عکس، دکمه زیر آن را بزن.</p><div class="photo-gallery">'+framedCurrentImages.map((im,i)=>`
+<figure>
+<img src="${esc(im.url)}" alt="عکس نمونه ${i+1}">
+<figcaption>عکس ${i+1}</figcaption>
+<button class="btn danger" onclick="removeFramedImage(${i})">حذف این عکس</button>
+</figure>`).join('')+'</div>';
+}
+
+window.removeFramedImage=async index=>{
+const im=framedCurrentImages[index];
+if(!im)return;
+if(!confirm('این عکس از گالری این اندازه حذف شود؟'))return;
+const next=framedCurrentImages.filter((x,i)=>i!==index);
+const id=$('framedEditId').value;
+if(!id){
+framedCurrentImages=next;
+renderFramedExisting();
+return;
+}
+try{
+const payload={
+sample_images:next,
+sample_image_url:next[0]?.url||null,
+sample_image_path:next[0]?.path||null
+};
+const {error}=await sb.from('framed_photos').update(payload).eq('id',id);
+if(error)throw error;
+if(im.path)await sb.storage.from(BUCKET).remove([im.path]);
+framedCurrentImages=next;
+renderFramedExisting();
+say('framedMsg','عکس انتخاب‌شده حذف شد.');
+await loadFramed();
+}catch(e){say('framedMsg','خطا در حذف عکس: '+e.message)}
+};
+
+$('framedImages').onchange=()=>{
+const files=[...$('framedImages').files];
+const box=$('framedNewPreview');
+box.innerHTML='';
+files.forEach((file,i)=>{
+const url=URL.createObjectURL(file);
+const fig=document.createElement('figure');
+const img=document.createElement('img');
+img.src=url;
+img.alt='پیش‌نمایش عکس '+(i+1);
+const cap=document.createElement('figcaption');
+cap.textContent='عکس جدید '+(i+1)+' — '+file.name;
+fig.append(img,cap);
+box.appendChild(fig);
+});
+if(files.length)say('framedMsg',files.length+' عکس برای آپلود انتخاب شد.');
+};
+
 function resetFramed(){
 $('framedEditId').value='';
 $('framedSize').value='';
@@ -501,9 +577,10 @@ $('framedDescription').value='';
 $('framedWith').value='';
 $('framedWithout').value='';
 $('framedShasi').value='';
-$('framedImage').value='';
-$('framedPreview').src='';
-$('framedPreview').classList.add('hidden');
+$('framedImages').value='';
+$('framedNewPreview').innerHTML='';
+$('framedExistingPhotos').innerHTML='';
+framedCurrentImages=[];
 $('framedOrder').value='100';
 $('framedActive').checked=true;
 $('saveFramed').textContent='ذخیره اندازه و قیمت';
@@ -515,30 +592,40 @@ async function loadFramed(){
 const box=$('framedList');
 box.textContent='در حال بارگذاری…';
 const {data,error}=await sb.from('framed_photos').select('*').order('sort_order').order('created_at',{ascending:false});
-if(error){box.textContent='خطا در بارگذاری: '+error.message;return}
-if(!data?.length){box.textContent='هنوز اندازه‌ای ثبت نشده است. از فرم بالا اندازه و قیمت‌ها را اضافه کن.';return}
-box.innerHTML=data.map(x=>`
-<div class="photo-card">
+if(error){
+box.textContent='خطا در بارگذاری: '+error.message;
+return;
+}
+if(!data?.length){
+box.textContent='هنوز اندازه‌ای ثبت نشده است. از فرم بالا اندازه و قیمت‌ها را اضافه کن.';
+return;
+}
+box.innerHTML=data.map(x=>{
+const images=normalizeFramedImages(x);
+return `<div class="photo-card">
 <div class="item">
-${x.sample_image_url?`<img src="${esc(x.sample_image_url)}" alt="نمونه قاب">`:''}
 <div class="grow">
 <b>${esc(x.size_label)}</b>
 ${x.title?`<small>${esc(x.title)}</small>`:''}
 <small>با قاب: ${esc(x.price_with_frame)} افغانی</small>
 <small>بدون قاب: ${esc(x.price_without_frame)} افغانی</small>
 <small>چاپ روی شاسی: ${esc(x.price_on_shasi)} افغانی</small>
+<small>تعداد عکس‌ها: ${images.length}</small>
 <small>وضعیت: ${x.is_active?'فعال':'غیرفعال'} | ترتیب: ${esc(x.sort_order)}</small>
 ${x.description?`<small>${esc(x.description)}</small>`:''}
 </div>
 </div>
+${images.length?'<div class="photo-gallery">'+images.map((im,i)=>`<figure><img src="${esc(im.url)}" alt="نمونه قاب"><figcaption>عکس '+(i+1)+'</figcaption></figure>`).join('')+'</div>':''}
 <button class="btn secondary" onclick="editFramed('${x.id}')">ویرایش</button>
 <button class="btn secondary" onclick="toggleFramed('${x.id}',${!x.is_active})">${x.is_active?'غیرفعال‌کردن':'فعال‌کردن'}</button>
 <button class="btn danger" onclick="deleteFramed('${x.id}')">حذف</button>
-</div>`).join('');
+</div>`;
+}).join('');
 }
 
 $('saveFramed').onclick=async()=>{
 const b=$('saveFramed');b.disabled=true;
+let newlyUploaded=[];
 try{
 const size=$('framedSize').value.trim();
 if(!size)throw Error('اندازه عکس را وارد کن.');
@@ -548,6 +635,17 @@ const value=$(id).value;
 if(value===''||!Number.isFinite(Number(value))||Number(value)<0)throw Error('هر سه قیمت را به‌صورت عدد صفر یا بیشتر وارد کن.');
 }
 const id=$('framedEditId').value;
+const files=[...$('framedImages').files];
+const allowed=['image/jpeg','image/png','image/webp'];
+for(const f of files){
+if(!allowed.includes(f.type))throw Error('فقط عکس JPG، PNG یا WEBP انتخاب کن.');
+}
+let combined=[...framedCurrentImages];
+for(const file of files){
+const uploaded=await upload(file);
+newlyUploaded.push(uploaded);
+combined.push(uploaded);
+}
 const payload={
 size_label:size,
 title:$('framedTitle').value.trim()||null,
@@ -556,23 +654,24 @@ price_with_frame:Number($('framedWith').value),
 price_without_frame:Number($('framedWithout').value),
 price_on_shasi:Number($('framedShasi').value),
 sort_order:Number($('framedOrder').value||100),
-is_active:$('framedActive').checked
+is_active:$('framedActive').checked,
+sample_images:combined,
+sample_image_url:combined[0]?.url||null,
+sample_image_path:combined[0]?.path||null
 };
-const file=$('framedImage').files[0];
-if(file){
-if(!file.type.startsWith('image/'))throw Error('فقط فایل تصویری انتخاب کن.');
-const uploaded=await upload(file);
-payload.sample_image_url=uploaded.url;
-payload.sample_image_path=uploaded.path;
-}
 let result;
 if(id)result=await sb.from('framed_photos').update(payload).eq('id',id);
 else result=await sb.from('framed_photos').insert(payload);
 if(result.error)throw result.error;
-say('framedMsg',id?'اطلاعات اندازه با موفقیت ویرایش شد.':'اندازه و قیمت‌ها با موفقیت ثبت شدند.');
+say('framedMsg',id?'اطلاعات اندازه و گالری عکس‌ها با موفقیت ویرایش شد.':'اندازه، قیمت‌ها و عکس‌ها با موفقیت ثبت شدند.');
 resetFramed();
 await loadFramed();
-}catch(e){say('framedMsg','خطا: '+e.message)}
+}catch(e){
+if(newlyUploaded.length){
+await sb.storage.from(BUCKET).remove(newlyUploaded.map(x=>x.path));
+}
+say('framedMsg','خطا: '+e.message);
+}
 finally{b.disabled=false}
 };
 
@@ -588,13 +687,10 @@ $('framedWithout').value=data.price_without_frame;
 $('framedShasi').value=data.price_on_shasi;
 $('framedOrder').value=data.sort_order??100;
 $('framedActive').checked=!!data.is_active;
-$('framedImage').value='';
-if(data.sample_image_url){
-$('framedPreview').src=data.sample_image_url;
-$('framedPreview').classList.remove('hidden');
-}else{
-$('framedPreview').classList.add('hidden');
-}
+$('framedImages').value='';
+$('framedNewPreview').innerHTML='';
+framedCurrentImages=normalizeFramedImages(data);
+renderFramedExisting();
 $('saveFramed').textContent='ذخیره تغییرات';
 $('cancelFramed').classList.remove('hidden');
 $('framed').scrollIntoView({behavior:'smooth'});
@@ -608,20 +704,19 @@ await loadFramed();
 };
 
 window.deleteFramed=async id=>{
-if(!confirm('این اندازه و قیمت‌های آن حذف شود؟'))return;
-const {data}=await sb.from('framed_photos').select('sample_image_path').eq('id',id).maybeSingle();
+if(!confirm('این اندازه و تمام عکس‌های آن حذف شود؟'))return;
+const {data,error:readError}=await sb.from('framed_photos').select('*').eq('id',id).maybeSingle();
+if(readError){say('framedMsg','خطا در خواندن اطلاعات: '+readError.message);return}
 const {error}=await sb.from('framed_photos').delete().eq('id',id);
 if(error){say('framedMsg','خطا: '+error.message);return}
-if(data?.sample_image_path)await sb.storage.from(BUCKET).remove([data.sample_image_path]);
-say('framedMsg','اندازه با موفقیت حذف شد.');
+if(data){
+const images=normalizeFramedImages(data);
+const paths=images.map(x=>x.path).filter(Boolean);
+if(data.sample_image_path&&!paths.includes(data.sample_image_path))paths.push(data.sample_image_path);
+if(paths.length)await sb.storage.from(BUCKET).remove(paths);
+}
+say('framedMsg','اندازه و اطلاعات آن حذف شد.');
 await loadFramed();
-};
-
-$('framedImage').onchange=()=>{
-const file=$('framedImage').files[0];
-if(!file)return;
-$('framedPreview').src=URL.createObjectURL(file);
-$('framedPreview').classList.remove('hidden');
 };
 </script>
 </body>
