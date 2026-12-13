@@ -111,8 +111,19 @@
   .framed-current-price{font-size:19px;font-weight:bold;color:var(--gold2);margin:13px 0}
   .framed-order{width:100%;border:0;cursor:pointer}
   .framed-empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #80683e;border-radius:14px;color:var(--muted)}
+  .framed-card{cursor:pointer;transition:.2s}.framed-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .framed-card .framed-description,.framed-card .framed-gallery,.framed-card .framed-select-label,.framed-card .framed-select,.framed-card .framed-current-price,.framed-card .framed-order{display:none!important}
+  .framed-open-detail{display:block;width:100%;margin-top:14px;border:1px solid var(--gold);background:#211d15;color:var(--gold2);border-radius:9px;padding:11px;font:inherit;cursor:pointer}
+  .framed-detail-page{margin-top:20px;padding:22px;border:1px solid rgba(216,181,107,.3);border-radius:18px;background:linear-gradient(145deg,#191b20,#101114)}
+  .framed-detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.framed-back{border:1px solid #80683e;background:#211d15;color:var(--gold2);padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit}
+  .framed-detail-gallery{position:relative;display:flex;align-items:center;justify-content:center;min-height:260px;margin:18px 0;background:#08090b;border-radius:14px;overflow:hidden}
+  .framed-detail-gallery img{display:block;max-width:100%;width:auto;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in}
+  .framed-detail-gallery button,.framed-lightbox button{border:1px solid #b99a5c;background:#171717eF;color:#fff;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+  .framed-detail-gallery .prev{position:absolute;left:12px}.framed-detail-gallery .next{position:absolute;right:12px}.framed-detail-counter{text-align:center;color:var(--muted);font-size:13px}
+  .framed-lightbox{position:fixed;inset:0;z-index:99999;background:#000f;display:none;align-items:center;justify-content:center;padding:55px 65px}
+  .framed-lightbox.open{display:flex}.framed-lightbox img{max-width:100%;max-height:85vh;object-fit:contain}.framed-lightbox .close{position:absolute;top:18px;right:18px}.framed-lightbox .prev{position:absolute;left:18px}.framed-lightbox .next{position:absolute;right:18px}
   @media(max-width:850px){.framed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:560px){.framed-grid{grid-template-columns:1fr}.framed-gallery img{height:120px}}
+  @media(max-width:560px){.framed-grid{grid-template-columns:1fr}.framed-gallery img{height:120px}.framed-detail-page{padding:14px}.framed-detail-gallery{min-height:210px}.framed-lightbox{padding:50px 48px}.framed-lightbox .prev{left:5px}.framed-lightbox .next{right:5px}}
 
   </style>
 </head>
@@ -176,8 +187,15 @@
     <div class="container">
       <div class="section-head"><h2 id="framedSectionTitle">عکس‌های چوکاتی</h2><p id="framedSectionDesc">اندازه و نوع چاپ دلخواه خود را انتخاب کنید.</p></div>
       <div id="framedPhotosList" class="framed-grid"><div class="framed-empty">در حال بارگذاری اندازه‌ها و قیمت‌ها...</div></div>
+      <div id="framedDetailPage" class="framed-detail-page" hidden></div>
     </div>
   </section>
+  <div id="framedLightbox" class="framed-lightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ عکس">
+    <button type="button" class="close" data-lightbox-close aria-label="بستن">×</button>
+    <button type="button" class="prev" data-lightbox-prev aria-label="عکس قبلی">‹</button>
+    <img id="framedLightboxImage" alt="نمایش بزرگ عکس">
+    <button type="button" class="next" data-lightbox-next aria-label="عکس بعدی">›</button>
+  </div>
 
   <section id="cart" class="cart-section">
     <div class="container">
@@ -351,10 +369,11 @@ const nabFramedText={
  en:{title:'Framed Photo Prints',desc:'Choose your preferred photo size and print option.',loading:'Loading sizes and prices...',empty:'No framed photo sizes have been added yet.',error:'Could not load framed photo sizes.',with:'With frame',without:'Without frame',shasi:'Canvas / Shasi print',choose:'Choose print option',price:'Price',order:'Order this size',afn:'AFN',size:'Size',hello:'Hello, I would like information about ordering a framed photo:',type:'Print option',amount:'Price'}
 };
 function nabFramedImages(row){
- let imgs=Array.isArray(row.sample_images)?row.sample_images.filter(x=>x&&x.url).map(x=>x.url):[];
+ let imgs=Array.isArray(row.sample_images)?row.sample_images.map(x=>typeof x==='string'?x:(x?.url||x?.publicUrl||'')).filter(Boolean):[];
  if(!imgs.length&&row.sample_image_url)imgs=[row.sample_image_url];
  return imgs;
 }
+let nabFramedCurrentId=null;let nabFramedImageIndex=0;
 function renderNabFramedPhotos(){
  const box=document.getElementById('framedPhotosList');if(!box)return;
  const t=nabFramedText[currentLang]||nabFramedText.fa;
@@ -362,14 +381,24 @@ function renderNabFramedPhotos(){
  if(title)title.textContent=t.title;if(desc)desc.textContent=t.desc;
  if(!nabFramedRows.length){box.innerHTML=`<div class="framed-empty">${t.empty}</div>`;return;}
  box.innerHTML=nabFramedRows.map(row=>{
-  const imgs=nabFramedImages(row);
   const size=String(row.size_label||row.size||'');
   const heading=row.title||size;
-  const options=[['with',t.with,row.price_with_frame],['without',t.without,row.price_without_frame],['shasi',t.shasi,row.price_on_shasi]];
-  const gallery=imgs.length?`<div class="framed-gallery">${imgs.map((url,i)=>`<img src="${esc(url)}" alt="${esc(heading)} - ${i+1}" loading="lazy">`).join('')}</div>`:'';
-  return `<article class="framed-card" data-framed-card="${esc(row.id)}"><h3>${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div>${row.description?`<p class="framed-description">${esc(row.description)}</p>`:''}${gallery}<label class="framed-select-label" for="framed-choice-${esc(row.id)}">${t.choose}</label><select class="framed-select" id="framed-choice-${esc(row.id)}" data-framed-select="${esc(row.id)}">${options.map(([key,label,value])=>`<option value="${key}">${label} — ${Number(value).toLocaleString()} ${t.afn}</option>`).join('')}</select><div class="framed-current-price" data-framed-price="${esc(row.id)}">${t.price}: ${Number(row.price_with_frame).toLocaleString()} ${t.afn}</div><button class="btn framed-order" type="button" data-framed-order="${esc(row.id)}">${t.order}</button></article>`;
+  return `<article class="framed-card" data-framed-card="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(heading)} ${esc(size)}"><h3>${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div><button class="framed-open-detail" type="button" data-framed-open="${esc(row.id)}">${currentLang==='en'?'View details':currentLang==='ps'?'تفصیل وګورئ':'مشاهده جزئیات و عکس‌ها'}</button></article>`;
  }).join('');
+ const detail=document.getElementById('framedDetailPage');if(detail)detail.hidden=true;box.hidden=false;
 }
+function openNabFramedDetail(id){
+ const row=nabFramedRows.find(x=>String(x.id)===String(id));if(!row)return;
+ nabFramedCurrentId=String(id);nabFramedImageIndex=0;
+ const t=nabFramedText[currentLang]||nabFramedText.fa,box=document.getElementById('framedPhotosList'),detail=document.getElementById('framedDetailPage');
+ const imgs=nabFramedImages(row),size=String(row.size_label||row.size||''),heading=row.title||size;
+ const options=[['with',t.with,row.price_with_frame],['without',t.without,row.price_without_frame],['shasi',t.shasi,row.price_on_shasi]].filter(x=>x[2]!==null&&x[2]!==undefined&&x[2]!=='');
+ const gallery=imgs.length?`<div class="framed-detail-gallery"><button type="button" class="prev" data-framed-prev aria-label="عکس قبلی">‹</button><img id="framedDetailImage" src="${esc(imgs[0])}" alt="${esc(heading)}" data-framed-zoom><button type="button" class="next" data-framed-next aria-label="عکس بعدی">›</button></div><div class="framed-detail-counter" id="framedDetailCounter">1 / ${imgs.length}</div>`:`<div class="framed-empty">${currentLang==='en'?'No sample photos':currentLang==='ps'?'د نمونې عکس نشته':'برای این اندازه هنوز عکس نمونه ثبت نشده است.'}</div>`;
+ detail.innerHTML=`<div class="framed-detail-top"><div><h3 style="margin:0;color:var(--gold2)">${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div></div><button type="button" class="framed-back" data-framed-back>${currentLang==='en'?'← Back to sizes':currentLang==='ps'?'اندازو ته بېرته':'بازگشت به اندازه‌ها'}</button></div>${gallery}${row.description?`<p class="framed-description">${esc(row.description)}</p>`:''}<label class="framed-select-label" for="framed-detail-choice">${t.choose}</label><select class="framed-select" id="framed-detail-choice">${options.map(([key,label,value])=>`<option value="${key}">${label} — ${Number(value).toLocaleString()} ${t.afn}</option>`).join('')}</select><div class="framed-current-price" id="framed-detail-price">${t.price}: ${Number(options[0]?.[2]||0).toLocaleString()} ${t.afn}</div><button class="btn framed-order" type="button" data-framed-add-cart>${currentLang==='en'?'Add to cart':currentLang==='ps'?'ټوکرۍ ته اضافه کړئ':'افزودن به سبد خرید'}</button>`;
+ box.hidden=true;detail.hidden=false;detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function changeFramedSlide(delta,lightbox=false){const row=nabFramedRows.find(x=>String(x.id)===String(nabFramedCurrentId));if(!row)return;const imgs=nabFramedImages(row);if(!imgs.length)return;nabFramedImageIndex=(nabFramedImageIndex+delta+imgs.length)%imgs.length;const src=imgs[nabFramedImageIndex],img=document.getElementById(lightbox?'framedLightboxImage':'framedDetailImage');if(img)img.src=src;const counter=document.getElementById('framedDetailCounter');if(counter)counter.textContent=`${nabFramedImageIndex+1} / ${imgs.length}`;}
+function closeNabLightbox(){document.getElementById('framedLightbox')?.classList.remove('open')}
 function nabFramedPrice(row,choice){return choice==='without'?row.price_without_frame:choice==='shasi'?row.price_on_shasi:row.price_with_frame;}
 document.addEventListener('change',e=>{
  const select=e.target.closest('[data-framed-select]');if(!select)return;
@@ -380,22 +409,24 @@ document.addEventListener('change',e=>{
  if(out)out.textContent=`${t.price}: ${Number(price).toLocaleString()} ${t.afn}`;
 });
 document.addEventListener('click',e=>{
- const button=e.target.closest('[data-framed-order]');if(!button)return;
- const row=nabFramedRows.find(x=>String(x.id)===button.dataset.framedOrder);if(!row)return;
- const card=button.closest('[data-framed-card]');const select=card?.querySelector('[data-framed-select]');
- const choice=select?.value||'with';const t=nabFramedText[currentLang]||nabFramedText.fa;
- const labels={with:t.with,without:t.without,shasi:t.shasi};
- const price=nabFramedPrice(row,choice);
- const message=[t.hello,`${t.size}: ${row.size_label||row.size||''}`,`${t.type}: ${labels[choice]}`,`${t.amount}: ${Number(price).toLocaleString()} ${t.afn}`].join('\n');
- window.open(`https://wa.me/${nabFramedWhatsApp}?text=${encodeURIComponent(message)}`,'_blank','noopener');
+ const open=e.target.closest('[data-framed-open]');if(open){openNabFramedDetail(open.dataset.framedOpen);return;}
+ const card=e.target.closest('[data-framed-card]');if(card&&!e.target.closest('button')){openNabFramedDetail(card.dataset.framedCard);return;}
+ if(e.target.closest('[data-framed-back]')){document.getElementById('framedDetailPage').hidden=true;document.getElementById('framedPhotosList').hidden=false;document.getElementById('framedPhotosList').scrollIntoView({behavior:'smooth'});return;}
+ if(e.target.closest('[data-framed-prev]')){changeFramedSlide(-1);return;}if(e.target.closest('[data-framed-next]')){changeFramedSlide(1);return;}
+ if(e.target.closest('[data-framed-zoom]')){const row=nabFramedRows.find(x=>String(x.id)===nabFramedCurrentId),imgs=row?nabFramedImages(row):[];if(imgs.length){document.getElementById('framedLightboxImage').src=imgs[nabFramedImageIndex];document.getElementById('framedLightbox').classList.add('open');}return;}
+ if(e.target.closest('[data-lightbox-close]')||e.target.id==='framedLightbox'){closeNabLightbox();return;}
+ if(e.target.closest('[data-lightbox-prev]')){changeFramedSlide(-1,true);return;}if(e.target.closest('[data-lightbox-next]')){changeFramedSlide(1,true);return;}
+ if(e.target.closest('[data-framed-add-cart]')){const row=nabFramedRows.find(x=>String(x.id)===nabFramedCurrentId);if(!row)return;const choice=document.getElementById('framed-detail-choice')?.value||'with',price=Number(nabFramedPrice(row,choice));if(!Number.isFinite(price)||price<=0)return;const key=`framed|${row.id}|${choice}`;nabCart[key]=(Number(nabCart[key])||0)+1;saveCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});return;}
 });
+document.addEventListener('change',e=>{if(e.target.id!=='framed-detail-choice')return;const row=nabFramedRows.find(x=>String(x.id)===nabFramedCurrentId);if(!row)return;const t=nabFramedText[currentLang]||nabFramedText.fa;document.getElementById('framed-detail-price').textContent=`${t.price}: ${Number(nabFramedPrice(row,e.target.value)).toLocaleString()} ${t.afn}`;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNabLightbox();if(e.key==='ArrowLeft'&&document.getElementById('framedLightbox').classList.contains('open'))changeFramedSlide(1,true);if(e.key==='ArrowRight'&&document.getElementById('framedLightbox').classList.contains('open'))changeFramedSlide(-1,true);});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(renderNabFramedPhotos,0)));
 async function loadNabFramedPhotos(sb){
  const box=document.getElementById('framedPhotosList');
  try{
   const {data,error}=await sb.from('framed_photos').select('*').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
   if(error)throw error;
-  nabFramedRows=data||[];renderNabFramedPhotos();
+  nabFramedRows=data||[];renderNabFramedPhotos();if(typeof renderCart==='function')renderCart();
  }catch(error){console.error('NAB framed photos:',error);if(box){const t=nabFramedText[currentLang]||nabFramedText.fa;box.innerHTML=`<div class="framed-empty">${t.error}</div>`;}}
 }
 
@@ -411,11 +442,12 @@ let nabProducts=[];let nabCart=JSON.parse(localStorage.getItem('nab-cart-v1')||'
 function saveCart(){localStorage.setItem('nab-cart-v1',JSON.stringify(nabCart));renderCart()}
 function formatAfn(n){return Number(n||0).toLocaleString(currentLang==='en'?'en-US':currentLang==='ps'?'ps-AF':'fa-IR')+' '+cartText().unit}
 function getProductPrice(p){const direct=Number(p?.discount_price)||Number(p?.price_amount)||0;if(direct>0)return direct;const label=String(p?.price_label||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const match=label.replace(/,/g,'').match(/\d+(?:\.\d+)?/);return match?Number(match[0]):0;}
-function renderCart(){const t=cartText(),list=document.getElementById('cartList'),totalEl=document.getElementById('cartTotal');if(!list||!totalEl)return;const rows=Object.entries(nabCart).map(([id,qty])=>{const p=nabProducts.find(x=>x.id===id);return p?{p,qty:Number(qty)||1}:null}).filter(Boolean);if(!rows.length){list.innerHTML=`<div class="empty-cart">${t.empty}</div>`;totalEl.textContent=formatAfn(0);return;}let total=0;list.innerHTML=rows.map(({p,qty})=>{const price=getProductPrice(p);total+=price*qty;const name=currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title;return `<div class="cart-row"><div><h4>${esc(name)}</h4><small>${formatAfn(price)} × ${qty}</small></div><div class="cart-controls"><button type="button" data-cart-minus="${esc(p.id)}" aria-label="کم کردن">−</button><strong>${qty}</strong><button type="button" data-cart-plus="${esc(p.id)}" aria-label="زیاد کردن">+</button></div><button class="cart-remove" type="button" data-cart-remove="${esc(p.id)}">${t.remove}</button></div>`}).join('');totalEl.textContent=formatAfn(total);}
+function cartEntry(id,qty){if(id.startsWith('framed|')){const [,rid,choice]=id.split('|'),row=nabFramedRows.find(x=>String(x.id)===rid);if(!row)return null;const ft=nabFramedText[currentLang]||nabFramedText.fa,labels={with:ft.with,without:ft.without,shasi:ft.shasi};return {id,qty:Number(qty)||1,price:Number(nabFramedPrice(row,choice))||0,name:`${row.title||row.size_label||row.size} — ${labels[choice]} (${row.size_label||row.size})`,title:row.title||row.size_label||row.size,choice,size:row.size_label||row.size};}const p=nabProducts.find(x=>x.id===id);return p?{id,qty:Number(qty)||1,price:getProductPrice(p),name:currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title,title:p.title,product_id:p.id}:null;}
+function renderCart(){const t=cartText(),list=document.getElementById('cartList'),totalEl=document.getElementById('cartTotal');if(!list||!totalEl)return;const rows=Object.entries(nabCart).map(([id,qty])=>cartEntry(id,qty)).filter(Boolean);if(!rows.length){list.innerHTML=`<div class="empty-cart">${t.empty}</div>`;totalEl.textContent=formatAfn(0);return;}let total=0;list.innerHTML=rows.map(item=>{const {id,qty,price,name}=item;total+=price*qty;return `<div class="cart-row"><div><h4>${esc(name)}</h4><small>${formatAfn(price)} × ${qty}</small></div><div class="cart-controls"><button type="button" data-cart-minus="${esc(id)}" aria-label="کم کردن">−</button><strong>${qty}</strong><button type="button" data-cart-plus="${esc(id)}" aria-label="زیاد کردن">+</button></div><button class="cart-remove" type="button" data-cart-remove="${esc(id)}">${t.remove}</button></div>`}).join('');totalEl.textContent=formatAfn(total);}
 function renderFaq(){const t=cartText(),target=document.getElementById('faqList');if(target)target.innerHTML=t.faq.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 function addCartButton(card,p){if(card.querySelector('.cart-add'))return;const btn=document.createElement('button');btn.type='button';btn.className='btn cart-add';btn.dataset.addCart=p.id;btn.textContent=cartText().add;const body=card.querySelector('.card-body');if(body)body.appendChild(btn)}
 document.addEventListener('click',e=>{const add=e.target.closest('[data-add-cart]');if(add){e.preventDefault();e.stopPropagation();const id=add.dataset.addCart,p=nabProducts.find(x=>x.id===id);if(!p)return;if(!(getProductPrice(p)>0)){document.getElementById('orderStatus').textContent=cartText().needPrice;return;}nabCart[id]=(Number(nabCart[id])||0)+1;saveCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});return;}const plus=e.target.closest('[data-cart-plus]'),minus=e.target.closest('[data-cart-minus]'),remove=e.target.closest('[data-cart-remove]');if(plus){const id=plus.dataset.cartPlus;nabCart[id]=(Number(nabCart[id])||0)+1;saveCart()}if(minus){const id=minus.dataset.cartMinus;nabCart[id]=(Number(nabCart[id])||0)-1;if(nabCart[id]<=0)delete nabCart[id];saveCart()}if(remove){delete nabCart[remove.dataset.cartRemove];saveCart()}});
-document.getElementById('orderForm')?.addEventListener('submit',async ev=>{ev.preventDefault();const t=cartText(),form=ev.currentTarget,status=document.getElementById('orderStatus'),btn=document.getElementById('submitOrderBtn');if(!nabSupabaseClient){status.textContent=t.fail;return;}const items=Object.entries(nabCart).map(([id,qty])=>{const p=nabProducts.find(x=>x.id===id),price=getProductPrice(p);if(!p||!Number.isFinite(price)||price<=0)return null;return {product_id:p.id,title:p.title,quantity:Number(qty)||1,unit_price:price,line_total:price*(Number(qty)||1)}}).filter(Boolean);if(!items.length){status.textContent=t.needItems;return;}if(items.length!==Object.keys(nabCart).length){status.textContent=t.needPrice;return;}const customer_name=form.elements.customer_name.value.trim(),customer_phone=form.elements.customer_phone.value.trim(),customer_note=form.elements.customer_note.value.trim();if(customer_name.length<2||customer_phone.length<7){status.textContent=t.fail;return;}const subtotal=items.reduce((sum,item)=>sum+item.line_total,0);const code='NAB-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');btn.disabled=true;status.textContent=t.sending;try{const {error}=await nabSupabaseClient.from('orders').insert({order_code:code,customer_name,customer_phone,note:customer_note,order_items:items,subtotal,discount_total:0,total_amount:subtotal});if(error)throw error;status.textContent=t.success+' '+code;document.getElementById('trackOrderCode').value=code;nabCart={};saveCart();form.reset();}catch(err){console.error('NAB order submission:',err);status.textContent=t.fail;}finally{btn.disabled=false;}});
+document.getElementById('orderForm')?.addEventListener('submit',async ev=>{ev.preventDefault();const t=cartText(),form=ev.currentTarget,status=document.getElementById('orderStatus'),btn=document.getElementById('submitOrderBtn');if(!nabSupabaseClient){status.textContent=t.fail;return;}const items=Object.entries(nabCart).map(([id,qty])=>{const item=cartEntry(id,qty);if(!item||!Number.isFinite(item.price)||item.price<=0)return null;return id.startsWith('framed|')?{item_type:'framed_photo',framed_photo_id:id.split('|')[1],title:item.title,size:item.size,print_option:item.choice,quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty}:{product_id:item.product_id,title:item.title,quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty};}).filter(Boolean);if(!items.length){status.textContent=t.needItems;return;}if(items.length!==Object.keys(nabCart).length){status.textContent=t.needPrice;return;}const customer_name=form.elements.customer_name.value.trim(),customer_phone=form.elements.customer_phone.value.trim(),customer_note=form.elements.customer_note.value.trim();if(customer_name.length<2||customer_phone.length<7){status.textContent=t.fail;return;}const subtotal=items.reduce((sum,item)=>sum+item.line_total,0);const code='NAB-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');btn.disabled=true;status.textContent=t.sending;try{const {error}=await nabSupabaseClient.from('orders').insert({order_code:code,customer_name,customer_phone,note:customer_note,order_items:items,subtotal,discount_total:0,total_amount:subtotal});if(error)throw error;status.textContent=t.success+' '+code;document.getElementById('trackOrderCode').value=code;nabCart={};saveCart();form.reset();}catch(err){console.error('NAB order submission:',err);status.textContent=t.fail;}finally{btn.disabled=false;}});
 document.getElementById('trackOrderBtn')?.addEventListener('click',async()=>{const t=cartText(),code=document.getElementById('trackOrderCode').value.trim(),out=document.getElementById('trackResult');if(!code){out.textContent=t.notFound;return;}if(!nabSupabaseClient){out.textContent=t.trackError;return;}out.textContent=t.trackWait;try{const {data,error}=await nabSupabaseClient.rpc('nab_track_order',{p_order_code:code});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result){out.textContent=t.notFound;return;}const status=t.statuses[result.status]||result.status;out.innerHTML=`<strong>${esc(code)}</strong> — ${esc(status)}${result.total_amount!=null?' · '+esc(formatAfn(result.total_amount)):''}`;}catch(err){console.error('NAB order tracking:',err);out.textContent=t.trackError;}});
 renderFaq();renderCart();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{renderFaq();renderCart()}));
 let nabSupabaseClient=null;
