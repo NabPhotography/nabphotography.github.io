@@ -96,57 +96,31 @@
   .cart-add{width:100%;margin-top:10px;cursor:pointer}.cart-add:disabled{opacity:.45;cursor:not-allowed}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.order-grid label,.track-panel label{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}.order-grid input,.order-grid textarea,.track-panel input{width:100%;padding:12px;border-radius:9px;border:1px solid #51452f;background:#090a0c;color:#fff;font:inherit}.order-grid .wide{grid-column:1/-1}.order-grid textarea{min-height:90px;resize:vertical}.order-submit{margin-top:15px;width:100%;cursor:pointer}.order-status,.track-result{font-size:13px;color:var(--muted);margin-top:12px;line-height:2}.track-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.track-row>div{flex:1;min-width:200px}.track-result strong{color:var(--gold2)}.faq-list{display:grid;gap:12px;max-width:900px;margin:auto}.faq-item summary{cursor:pointer;color:var(--gold2);font-size:16px}.faq-item p{color:#c8c2b8;margin:12px 0 0;font-size:13px;line-height:2}.empty-cart{padding:22px;text-align:center;border:1px dashed #80683e;border-radius:12px;color:var(--muted)}
   @media(max-width:650px){.order-grid{grid-template-columns:1fr}.order-grid .wide{grid-column:auto}.cart-row{grid-template-columns:1fr auto}.cart-row .cart-controls{grid-column:1/-1}.cart-total{font-size:14px}.cart-panel,.order-panel,.track-panel{padding:16px}}
 
-  .framed-photos-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
-  margin-top:25px;
-}
-.framed-photo-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-  overflow:hidden;
-}
-.framed-photo-card h3{
-  color:var(--gold);
-  margin:0 0 10px;
-}
-.framed-photo-card p{
-  color:var(--muted);
-  line-height:1.8;
-}
-.framed-photo-card img{
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  border-radius:10px;
-}
-.framed-photo-card select{
-  width:100%;
-  padding:12px;
-  margin-top:12px;
-  border-radius:8px;
-}
-.framed-order-btn{
-  display:block;
-  width:100%;
-  padding:13px;
-  margin-top:12px;
-  background:var(--red);
-  color:white;
-  border:0;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
-}</style>
+
+  /* Framed photo sizes and prices */
+  .framed-section{background:linear-gradient(180deg,#101114,#090a0c);border-block:1px solid rgba(216,181,107,.18)}
+  .framed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .framed-card{background:linear-gradient(150deg,#191b20,#101114);border:1px solid rgba(216,181,107,.28);border-radius:17px;padding:18px;min-width:0;box-shadow:0 12px 32px #0004}
+  .framed-card h3{color:var(--gold2);margin:0 0 4px;font-size:20px}
+  .framed-size{font-size:12px;color:var(--muted)}
+  .framed-description{font-size:13px;color:#c6c1b8;line-height:1.9;margin:10px 0}
+  .framed-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+  .framed-gallery img{width:100%;height:105px;object-fit:cover;border-radius:9px;border:1px solid #d8b56b35}
+  .framed-select-label{display:block;color:var(--gold2);font-size:13px;margin:12px 0 6px}
+  .framed-select{width:100%;padding:12px;border-radius:9px;background:#08090b;color:#fff;border:1px solid rgba(216,181,107,.45);font:inherit}
+  .framed-current-price{font-size:19px;font-weight:bold;color:var(--gold2);margin:13px 0}
+  .framed-order{width:100%;border:0;cursor:pointer}
+  .framed-empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #80683e;border-radius:14px;color:var(--muted)}
+  @media(max-width:850px){.framed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.framed-grid{grid-template-columns:1fr}.framed-gallery img{height:120px}}
+
+  </style>
 </head>
 <body>
 <header>
   <div class="container nav">
     <a class="brand" href="#home"><span class="logo" id="brandLogo">ن</span><span><span id="siteName">عکاسی ناب</span><small id="siteEnglish">NAB PHOTOGRAPHY</small></span></a>
-    <nav><a href="#home">خانه</a><a href="#shop">فروشگاه</a><a href="#shop">سفارش محصول</a><a href="#services">خدمات</a><a href="#faq">پرسش‌ها</a><a href="#gallery">نمونه‌کارها</a><a href="#about">درباره ما</a><a href="#contact">تماس</a></nav>
+    <nav><a href="#home">خانه</a><a href="#shop">فروشگاه</a><a href="#cart">سبد خرید</a><a href="#services">خدمات</a><a href="#faq">پرسش‌ها</a><a href="#gallery">نمونه‌کارها</a><a href="#about">درباره ما</a><a href="#contact">تماس</a></nav>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="lang-switch"><button data-lang="fa" class="active">دری</button><button data-lang="ps">پښتو</button><button data-lang="en">EN</button></div><a class="btn" href="https://wa.me/93795105115">سفارش در واتساپ</a><div class="social-links" aria-label="شبکه‌های اجتماعی"><a id="headInstagram" href="https://www.instagram.com/nabphotography6" target="_blank" rel="noopener" aria-label="اینستاگرام"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a id="headTelegram" href="https://t.me/nab49" target="_blank" rel="noopener" aria-label="تلگرام عکاسی ناب"><svg class="tg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 4.3 18.5 20c-.24 1.1-.9 1.36-1.82.85l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.62-.2L5.74 13.4.8 11.86c-1.07-.34-1.1-1.08.22-1.6L20.3 2.7c.9-.33 1.7.22 1.4 1.6Z"/></svg></a><a id="headChannel" href="https://t.me/nab1393" target="_blank" rel="noopener" aria-label="کانال تلگرام"><svg class="tg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 4.3 18.5 20c-.24 1.1-.9 1.36-1.82.85l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.62-.2L5.74 13.4.8 11.86c-1.07-.34-1.1-1.08.22-1.6L20.3 2.7c.9-.33 1.7.22 1.4 1.6Z"/></svg></a><a id="headImo" href="https://s.channelcom.tech/omVUKs?from=copy_link" target="_blank" rel="noopener" aria-label="کانال ایمو عکاسی ناب"><span class="imo">imo</span></a></div></div>
   </div>
 </header>
@@ -196,6 +170,40 @@
       </div>
     </div>
   </section>
+
+
+  <section id="framedPhotosSection" class="framed-section">
+    <div class="container">
+      <div class="section-head"><h2 id="framedSectionTitle">عکس‌های چوکاتی</h2><p id="framedSectionDesc">اندازه و نوع چاپ دلخواه خود را انتخاب کنید.</p></div>
+      <div id="framedPhotosList" class="framed-grid"><div class="framed-empty">در حال بارگذاری اندازه‌ها و قیمت‌ها...</div></div>
+    </div>
+  </section>
+
+  <section id="cart" class="cart-section">
+    <div class="container">
+      <div class="section-head"><h2 id="cartHeading">سبد خرید</h2><p id="cartSubheading">محصولات دلخواه خود را اضافه کنید و سفارش‌تان را ثبت نمایید.</p></div>
+      <div class="cart-panel">
+        <div id="cartList" class="cart-list"><div class="empty-cart">سبد خرید شما خالی است.</div></div>
+        <div class="cart-total"><span id="cartTotalLabel">مجموع سفارش</span><strong id="cartTotal">۰ افغانی</strong></div>
+      </div>
+      <div class="order-panel" style="margin-top:18px">
+        <h3 id="orderHeading" style="margin:0;color:var(--gold)">ثبت سفارش آنلاین</h3>
+        <p id="orderIntro" style="margin:5px 0;color:var(--muted);font-size:13px">لطفاً اطلاعات تماس خود را وارد کنید. برای نهایی‌شدن قیمت و زمان تحویل با شما تماس می‌گیریم.</p>
+        <form id="orderForm" class="order-grid">
+          <div><label id="customerNameLabel" for="orderCustomerName">نام کامل</label><input id="orderCustomerName" name="customer_name" required minlength="2" maxlength="100" autocomplete="name"></div>
+          <div><label id="customerPhoneLabel" for="orderCustomerPhone">شماره تماس</label><input id="orderCustomerPhone" name="customer_phone" required minlength="7" maxlength="25" inputmode="tel" autocomplete="tel"></div>
+          <div class="wide"><label id="customerNoteLabel" for="orderCustomerNote">توضیحات سفارش (اختیاری)</label><textarea id="orderCustomerNote" name="customer_note" maxlength="1000" placeholder="مثلاً رنگ، اندازه، نام یا متن دلخواه..."></textarea></div>
+          <div class="wide"><button class="btn order-submit" id="submitOrderBtn" type="submit">ثبت سفارش</button><div class="order-status" id="orderStatus" role="status">قیمت نهایی و جزئیات سفارش پس از بررسی عکاسی ناب تأیید می‌شود.</div></div>
+        </form>
+      </div>
+      <div class="track-panel" style="margin-top:18px">
+        <h3 id="trackHeading" style="margin:0 0 10px;color:var(--gold)">پیگیری سفارش</h3>
+        <div class="track-row"><div><label id="trackCodeLabel" for="trackOrderCode">کد سفارش</label><input id="trackOrderCode" placeholder="مثلاً NAB-ABC123"></div><button class="btn outline" id="trackOrderBtn" type="button">پیگیری</button></div>
+        <div class="track-result" id="trackResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="featured" class="featured">
     <div class="container">
       <div class="section-head"><h2 id="featuredTitle">محصولات ویژه</h2><p id="featuredDesc">چند انتخاب محبوب از محصولات عکاسی ناب</p></div>
@@ -321,7 +329,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gallery-fi
 function syncFeaturedCards(){const target=document.getElementById('featuredCards'),source=document.querySelectorAll('#shop .cards .card');if(!target)return;const empty=document.getElementById('featuredEmpty');if(!source.length){if(empty)empty.style.display='block';return;}target.innerHTML='';Array.from(source).slice(0,3).forEach(card=>target.appendChild(card.cloneNode(true)));}
 function applyLanguage(lang){const t=translations[lang]||translations.fa;currentLang=lang;localStorage.setItem('nab-language',lang);document.documentElement.lang=lang==='fa'?'fa':lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
 const home=homeCopy[lang]||homeCopy.fa;Object.entries(home).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value});
-const nav=document.querySelectorAll('header nav a');[0,1,3,4,5,7].forEach((target,i)=>{if(nav[target])nav[target].textContent=t.nav[i]});if(nav[2])nav[2].textContent=lang==='en'?'Order a Product':lang==='ps'?'محصول فرمایش':'سفارش محصول';if(nav[6])nav[6].textContent=lang==='en'?'FAQ':lang==='ps'?'عامې پوښتنې':'پرسش‌ها';
+const nav=document.querySelectorAll('header nav a');[0,1,3,4,5,7].forEach((target,i)=>{if(nav[target])nav[target].textContent=t.nav[i]});if(nav[2])nav[2].textContent=lang==='en'?'Cart':lang==='ps'?'د پېرودلو ټوکرۍ':'سبد خرید';if(nav[6])nav[6].textContent=lang==='en'?'FAQ':lang==='ps'?'عامې پوښتنې':'پرسش‌ها';
 const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value}};
 put('header .nav > div .btn',t.order);put('#siteTagline',t.tag);put('#heroTitle',t.hero,true);put('#heroDescription',t.heroDesc);put('.hero-actions .btn:first-child',t.view);put('.hero-actions .btn:last-child',t.contact);
 put('#shop .section-head h2',t.shopTitle);put('#shop .section-head p',t.shopDesc);const searchLabels={fa:['جست‌وجو در محصولات','نام محصول یا کلمه کلیدی را بنویسید...','جست‌وجو در نمونه‌کارها','مثلاً ماگ، تیشرت، شاستی یا چاپ فلز...'],ps:['په محصولاتو کې لټون','د محصول نوم یا کلیمه ولیکئ...','د بېلګو په منځ کې لټون','لکه مګ، کمیس، شاستي یا فلزي چاپ...'],en:['Search products','Enter a product name or keyword...','Search portfolio','For example: mug, T-shirt, canvas or metal print...']}[lang]||[];['productSearchLabel','productSearch','gallerySearchLabel','gallerySearch'].forEach((id,i)=>{const el=document.getElementById(id);if(el){if(i%2===0)el.textContent=searchLabels[i];else el.placeholder=searchLabels[i]}});const sortCopy={fa:['مرتب‌سازی:','ترتیب پیش‌فرض','قیمت: ارزان به گران','قیمت: گران به ارزان','محصول'],ps:['ترتیب:','اصلي ترتیب','بیه: له ارزانه تر ګران','بیه: له ګرانه تر ارزانه','محصول'],en:['Sort:','Default order','Price: low to high','Price: high to low','products']}[lang]||[];const sortLabel=document.getElementById('productSortLabel'),sort=document.getElementById('productSort');if(sortLabel)sortLabel.textContent=sortCopy[0];if(sort)Array.from(sort.options).forEach((o,i)=>o.textContent=sortCopy[i+1]);put('#services .section-head h2',t.servicesTitle);put('#services .section-head p',t.servicesDesc);put('#gallery .section-head h2',t.galleryTitle);put('#gallery .section-head p',t.galleryDesc);document.querySelectorAll('[data-gallery-filter]').forEach((b,i)=>{if(t.galleryFilters?.[i])b.textContent=t.galleryFilters[i]});put('#about h2',t.aboutTitle);put('#aboutText',t.aboutText);put('#about .btn',t.contact);put('#contact .section-head h2',t.contactTitle);put('#contact .section-head p',t.contactDesc);
@@ -333,6 +341,64 @@ const cards=document.querySelectorAll('#shop .cards .card');t.fallback.forEach((
 syncFeaturedCards();const uiLabels={fa:['سبد خرید','محصولات دلخواه خود را اضافه کنید و سفارش‌تان را ثبت نمایید.','مجموع سفارش','ثبت سفارش آنلاین','لطفاً اطلاعات تماس خود را وارد کنید. برای نهایی‌شدن قیمت و زمان تحویل با شما تماس می‌گیریم.','نام کامل','شماره تماس','توضیحات سفارش (اختیاری)','ثبت سفارش','قیمت نهایی و جزئیات سفارش پس از بررسی عکاسی ناب تأیید می‌شود.','پیگیری سفارش','کد سفارش','پیگیری','پرسش‌های متداول','پاسخ چند پرسش رایج درباره سفارش از عکاسی ناب'],ps:['د پېرودلو ټوکرۍ','خپل خوښ محصولات اضافه کړئ او فرمایش ثبت کړئ.','د فرمایش ټولټال','آنلاین فرمایش ثبتول','خپل د اړیکې معلومات ولیکئ. د بیې او سپارلو وخت به له تاسو سره تایید کړو.','بشپړ نوم','د اړیکې شمېره','د فرمایش توضیحات (اختیاري)','فرمایش ثبت کړئ','وروستۍ بیه او جزئیات به د ناب عکاسۍ له کتنې وروسته تایید شي.','د فرمایش تعقیب','د فرمایش کوډ','تعقیب','عامې پوښتنې','د ناب عکاسۍ د فرمایش په اړه د عامو پوښتنو ځوابونه'],en:['Shopping Cart','Add your preferred products and submit your order.','Order total','Place an online order','Enter your contact details. We will confirm the final price and delivery time.','Full name','Phone number','Order notes (optional)','Submit order','Final price and order details will be confirmed by Nab Photography.','Track Order','Order code','Track','Frequently Asked Questions','Answers to common questions about ordering from Nab Photography']}[lang]||[];['cartHeading','cartSubheading','cartTotalLabel','orderHeading','orderIntro','customerNameLabel','customerPhoneLabel','customerNoteLabel','submitOrderBtn','orderStatus','trackHeading','trackCodeLabel','trackOrderBtn','faqHeading','faqSubheading'].forEach((id,i)=>{const el=document.getElementById(id);if(el&&uiLabels[i])el.textContent=uiLabels[i]});document.querySelectorAll('#shop .cards .card').forEach(card=>{const b=card.querySelector('.cart-add');if(b)b.textContent=(lang==='en'?'Add to cart':lang==='ps'?'ټوکرۍ ته اضافه کړئ':'افزودن به سبد خرید')});
 }
 document.querySelectorAll('#shop .cards .card').forEach((card,i)=>card.dataset.originalOrder=String(i));document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{applyLanguage(b.dataset.lang)}));applyLanguage(currentLang);
+
+/* Framed photo storefront — reads the same framed_photos table managed in admin.html */
+let nabFramedRows=[];
+let nabFramedWhatsApp='93795105115';
+const nabFramedText={
+ fa:{title:'عکس‌های چوکاتی',desc:'اندازه و نوع چاپ دلخواه خود را انتخاب کنید.',loading:'در حال بارگذاری اندازه‌ها و قیمت‌ها...',empty:'فعلاً اندازه‌ای برای عکس‌های چوکاتی ثبت نشده است.',error:'بارگذاری عکس‌های چوکاتی انجام نشد.',with:'با قاب',without:'بدون قاب',shasi:'چاپ روی شاسی',choose:'نوع چاپ را انتخاب کنید',price:'قیمت',order:'سفارش این اندازه',afn:'افغانی',size:'اندازه',hello:'سلام، برای سفارش عکس چوکاتی معلومات می‌خواهم:',type:'نوع چاپ',amount:'قیمت'},
+ ps:{title:'چوکاټ لرونکي عکسونه',desc:'د عکس اندازه او د چاپ ډول وټاکئ.',loading:'اندازې او بیې پورته کېږي...',empty:'اوس مهال د چوکاټ لرونکو عکسونو اندازه نه ده ثبت شوې.',error:'د عکسونو پورته کول ترسره نه شول.',with:'له چوکاټ سره',without:'له چوکاټ پرته',shasi:'پر شاستي چاپ',choose:'د چاپ ډول وټاکئ',price:'بیه',order:'دا اندازه فرمایش کړئ',afn:'افغانۍ',size:'اندازه',hello:'سلام، د چوکاټ لرونکي عکس د فرمایش په اړه معلومات غواړم:',type:'د چاپ ډول',amount:'بیه'},
+ en:{title:'Framed Photo Prints',desc:'Choose your preferred photo size and print option.',loading:'Loading sizes and prices...',empty:'No framed photo sizes have been added yet.',error:'Could not load framed photo sizes.',with:'With frame',without:'Without frame',shasi:'Canvas / Shasi print',choose:'Choose print option',price:'Price',order:'Order this size',afn:'AFN',size:'Size',hello:'Hello, I would like information about ordering a framed photo:',type:'Print option',amount:'Price'}
+};
+function nabFramedImages(row){
+ let imgs=Array.isArray(row.sample_images)?row.sample_images.filter(x=>x&&x.url).map(x=>x.url):[];
+ if(!imgs.length&&row.sample_image_url)imgs=[row.sample_image_url];
+ return imgs;
+}
+function renderNabFramedPhotos(){
+ const box=document.getElementById('framedPhotosList');if(!box)return;
+ const t=nabFramedText[currentLang]||nabFramedText.fa;
+ const title=document.getElementById('framedSectionTitle'),desc=document.getElementById('framedSectionDesc');
+ if(title)title.textContent=t.title;if(desc)desc.textContent=t.desc;
+ if(!nabFramedRows.length){box.innerHTML=`<div class="framed-empty">${t.empty}</div>`;return;}
+ box.innerHTML=nabFramedRows.map(row=>{
+  const imgs=nabFramedImages(row);
+  const size=String(row.size_label||row.size||'');
+  const heading=row.title||size;
+  const options=[['with',t.with,row.price_with_frame],['without',t.without,row.price_without_frame],['shasi',t.shasi,row.price_on_shasi]];
+  const gallery=imgs.length?`<div class="framed-gallery">${imgs.map((url,i)=>`<img src="${esc(url)}" alt="${esc(heading)} - ${i+1}" loading="lazy">`).join('')}</div>`:'';
+  return `<article class="framed-card" data-framed-card="${esc(row.id)}"><h3>${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div>${row.description?`<p class="framed-description">${esc(row.description)}</p>`:''}${gallery}<label class="framed-select-label" for="framed-choice-${esc(row.id)}">${t.choose}</label><select class="framed-select" id="framed-choice-${esc(row.id)}" data-framed-select="${esc(row.id)}">${options.map(([key,label,value])=>`<option value="${key}">${label} — ${Number(value).toLocaleString()} ${t.afn}</option>`).join('')}</select><div class="framed-current-price" data-framed-price="${esc(row.id)}">${t.price}: ${Number(row.price_with_frame).toLocaleString()} ${t.afn}</div><button class="btn framed-order" type="button" data-framed-order="${esc(row.id)}">${t.order}</button></article>`;
+ }).join('');
+}
+function nabFramedPrice(row,choice){return choice==='without'?row.price_without_frame:choice==='shasi'?row.price_on_shasi:row.price_with_frame;}
+document.addEventListener('change',e=>{
+ const select=e.target.closest('[data-framed-select]');if(!select)return;
+ const row=nabFramedRows.find(x=>String(x.id)===select.dataset.framedSelect);if(!row)return;
+ const t=nabFramedText[currentLang]||nabFramedText.fa;
+ const price=nabFramedPrice(row,select.value);
+ const out=document.querySelector(`[data-framed-price="${CSS.escape(select.dataset.framedSelect)}"]`);
+ if(out)out.textContent=`${t.price}: ${Number(price).toLocaleString()} ${t.afn}`;
+});
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-framed-order]');if(!button)return;
+ const row=nabFramedRows.find(x=>String(x.id)===button.dataset.framedOrder);if(!row)return;
+ const card=button.closest('[data-framed-card]');const select=card?.querySelector('[data-framed-select]');
+ const choice=select?.value||'with';const t=nabFramedText[currentLang]||nabFramedText.fa;
+ const labels={with:t.with,without:t.without,shasi:t.shasi};
+ const price=nabFramedPrice(row,choice);
+ const message=[t.hello,`${t.size}: ${row.size_label||row.size||''}`,`${t.type}: ${labels[choice]}`,`${t.amount}: ${Number(price).toLocaleString()} ${t.afn}`].join('\n');
+ window.open(`https://wa.me/${nabFramedWhatsApp}?text=${encodeURIComponent(message)}`,'_blank','noopener');
+});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(renderNabFramedPhotos,0)));
+async function loadNabFramedPhotos(sb){
+ const box=document.getElementById('framedPhotosList');
+ try{
+  const {data,error}=await sb.from('framed_photos').select('*').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  if(error)throw error;
+  nabFramedRows=data||[];renderNabFramedPhotos();
+ }catch(error){console.error('NAB framed photos:',error);if(box){const t=nabFramedText[currentLang]||nabFramedText.fa;box.innerHTML=`<div class="framed-empty">${t.error}</div>`;}}
+}
+
 async function loadCovers(sb){const {data}=await sb.from('site_covers').select('*').eq('is_active',true).order('sort_order');if(!data?.length)return;const box=document.getElementById('heroCovers');box.innerHTML=data.map((c,i)=>`<img src="${esc(c.image_url)}" class="${i===0?'active':''}" alt="${esc(c.title||'Nab Photography cover')}">`).join('')+'<div class="cover-caption"><strong class="gold-line">NAB PHOTOGRAPHY</strong><div>Photography • Printing • Personalized Gifts</div></div>';let i=0;if(data.length>1)setInterval(()=>{const imgs=box.querySelectorAll('img');imgs[i].classList.remove('active');i=(i+1)%imgs.length;imgs[i].classList.add('active')},3000)}
 
 const cartMessages={
@@ -340,9 +406,18 @@ const cartMessages={
  ps:{empty:'ستاسو د پېرودلو ټوکرۍ تشه ده.',add:'ټوکرۍ ته اضافه کړئ',added:'ټوکرۍ ته اضافه شو.',remove:'لرې کول',total:'د فرمایش ټولټال',unit:'افغانۍ',order:'فرمایش ثبت کړئ',needItems:'لومړی یو محصول ټوکرۍ ته اضافه کړئ.',needPrice:'د دې محصول بیه لا په سیستم کې نشته. مهرباني وکړئ په واټساپ یې وپوښتئ.',sending:'فرمایش ثبتېږي…',success:'ستاسو فرمایش ثبت شو. د تعقیب کوډ:',fail:'فرمایش ثبت نه شو. بیا هڅه وکړئ یا واټساپ ته پیغام واستوئ.',trackWait:'د فرمایش کوډ کتل کېږي…',notFound:'په دې کوډ فرمایش ونه موندل شو.',trackError:'اوس د فرمایش تعقیب ممکن نه دی. وروسته بیا هڅه وکړئ.',statuses:{new:'ثبت شوی، د کتنې په تمه',confirmed:'تایید شوی',preparing:'د چمتو کولو په حال کې',ready:'سپارلو ته چمتو',delivered:'سپارل شوی',cancelled:'لغوه شوی'},faq:[['څنګه فرمایش ثبت کړم؟','محصول ټوکرۍ ته اضافه کړئ، نوم او د اړیکې شمېره ولیکئ او د ثبت تڼۍ کېکاږئ.'],['ایا آنلاین پیسې ورکول کېږي؟','اوس مهال آنلاین تادیه فعاله نه ده. د فرمایش له ثبت وروسته به د تادیې او سپارلو په اړه اړیکه ونیسو.'],['وروستۍ بیه څنګه تاییدېږي؟','د فرمایش بیه او جزئیات د ناب عکاسۍ له خوا کتل کېږي او له تاسو سره به همغږي شي.'],['څنګه خپل فرمایش تعقیب کړم؟','د ثبت وروسته ترلاسه شوی کوډ د تعقیب په برخه کې ولیکئ.'],['ایا د خپلې خوښې عکس یا ډیزاین غوښتلی شم؟','هو، خپل نوم، متن یا ډیزاین په توضیحاتو کې ولیکئ؛ د فایل لېږلو لپاره به په واټساپ همغږي وکړو.']]},
  en:{empty:'Your cart is empty.',add:'Add to cart',added:'Added to your cart.',remove:'Remove',total:'Order total',unit:'AFN',order:'Place order',needItems:'Please add a product to your cart first.',needPrice:'This product has no numeric price in the system yet. Please ask for a quote on WhatsApp.',sending:'Submitting your order…',success:'Your order was submitted. Tracking code:',fail:'Order submission failed. Please try again or contact us on WhatsApp.',trackWait:'Checking order code…',notFound:'No order was found with this code.',trackError:'Tracking is temporarily unavailable. Please try again later.',statuses:{new:'Received — awaiting review',confirmed:'Confirmed',preparing:'Being prepared',ready:'Ready for pickup',delivered:'Delivered',cancelled:'Cancelled'},faq:[['How do I place an order?','Add products to your cart, enter your name and phone number, then submit the order form.'],['Can I pay online?','Online payment is not active yet. We will contact you to arrange payment and delivery after the order is submitted.'],['Is the displayed price final?','Nab Photography will review the price and order details with you before final confirmation.'],['How can I track my order?','Enter the tracking code shown after submitting your order in the tracking section.'],['Can I request a custom photo or design?','Yes. Describe your preferred name, text or design in the notes. We can coordinate file sharing through WhatsApp.']]}
 };
-function renderFaq(){const fa=[['چگونه سفارش ثبت کنم؟','روی محصول موردنظر کلیک کنید، مشخصات و نوع سفارش را در صفحه همان محصول وارد کنید و سفارش را از طریق واتساپ بفرستید.'],['آیا می‌توانم چند محصول را یک‌جا سفارش بدهم؟','بله، در صفحه محصول می‌توانید محصولات دیگر را نیز به همان سفارش اضافه کنید.'],['چگونه سفارش را پیگیری کنم؟','کد پیگیری نیاز نیست؛ پس از ارسال پیام واتساپ، هماهنگی سفارش مستقیماً با شما انجام می‌شود.'],['قیمت نهایی چگونه تأیید می‌شود؟','قیمت و جزئیات سفارش پیش از آماده‌سازی توسط عکاسی ناب با شما هماهنگ می‌شود.']];const ps=[['څنګه فرمایش ثبت کړم؟','پر محصول کلیک وکړئ، خپل معلومات او د فرمایش ډول ولیکئ او د واټساپ له لارې یې واستوئ.'],['ایا څو محصولات یوځای فرمایش کولی شم؟','هو، په هماغه پاڼه کې نور محصولات هم خپل فرمایش ته زیاتولی شئ.'],['څنګه فرمایش تعقیب کړم؟','د تعقیب کوډ ته اړتیا نشته؛ د واټساپ له لارې به مستقیمه همغږي وشي.']];const en=[['How do I order?','Open a product, enter your details and order requirements, then send the order through WhatsApp.'],['Can I order multiple products?','Yes, add other products to the same order on the product page.'],['Do I need a tracking code?','No tracking code is used. We coordinate directly with you on WhatsApp.']];const rows=currentLang==='en'?en:currentLang==='ps'?ps:fa,target=document.getElementById('faqList');if(target)target.innerHTML=rows.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>renderFaq()));renderFaq();
-
+function cartText(){return cartMessages[currentLang]||cartMessages.fa}
+let nabProducts=[];let nabCart=JSON.parse(localStorage.getItem('nab-cart-v1')||'{}');
+function saveCart(){localStorage.setItem('nab-cart-v1',JSON.stringify(nabCart));renderCart()}
+function formatAfn(n){return Number(n||0).toLocaleString(currentLang==='en'?'en-US':currentLang==='ps'?'ps-AF':'fa-IR')+' '+cartText().unit}
+function getProductPrice(p){const direct=Number(p?.discount_price)||Number(p?.price_amount)||0;if(direct>0)return direct;const label=String(p?.price_label||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const match=label.replace(/,/g,'').match(/\d+(?:\.\d+)?/);return match?Number(match[0]):0;}
+function renderCart(){const t=cartText(),list=document.getElementById('cartList'),totalEl=document.getElementById('cartTotal');if(!list||!totalEl)return;const rows=Object.entries(nabCart).map(([id,qty])=>{const p=nabProducts.find(x=>x.id===id);return p?{p,qty:Number(qty)||1}:null}).filter(Boolean);if(!rows.length){list.innerHTML=`<div class="empty-cart">${t.empty}</div>`;totalEl.textContent=formatAfn(0);return;}let total=0;list.innerHTML=rows.map(({p,qty})=>{const price=getProductPrice(p);total+=price*qty;const name=currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title;return `<div class="cart-row"><div><h4>${esc(name)}</h4><small>${formatAfn(price)} × ${qty}</small></div><div class="cart-controls"><button type="button" data-cart-minus="${esc(p.id)}" aria-label="کم کردن">−</button><strong>${qty}</strong><button type="button" data-cart-plus="${esc(p.id)}" aria-label="زیاد کردن">+</button></div><button class="cart-remove" type="button" data-cart-remove="${esc(p.id)}">${t.remove}</button></div>`}).join('');totalEl.textContent=formatAfn(total);}
+function renderFaq(){const t=cartText(),target=document.getElementById('faqList');if(target)target.innerHTML=t.faq.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+function addCartButton(card,p){if(card.querySelector('.cart-add'))return;const btn=document.createElement('button');btn.type='button';btn.className='btn cart-add';btn.dataset.addCart=p.id;btn.textContent=cartText().add;const body=card.querySelector('.card-body');if(body)body.appendChild(btn)}
+document.addEventListener('click',e=>{const add=e.target.closest('[data-add-cart]');if(add){e.preventDefault();e.stopPropagation();const id=add.dataset.addCart,p=nabProducts.find(x=>x.id===id);if(!p)return;if(!(getProductPrice(p)>0)){document.getElementById('orderStatus').textContent=cartText().needPrice;return;}nabCart[id]=(Number(nabCart[id])||0)+1;saveCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});return;}const plus=e.target.closest('[data-cart-plus]'),minus=e.target.closest('[data-cart-minus]'),remove=e.target.closest('[data-cart-remove]');if(plus){const id=plus.dataset.cartPlus;nabCart[id]=(Number(nabCart[id])||0)+1;saveCart()}if(minus){const id=minus.dataset.cartMinus;nabCart[id]=(Number(nabCart[id])||0)-1;if(nabCart[id]<=0)delete nabCart[id];saveCart()}if(remove){delete nabCart[remove.dataset.cartRemove];saveCart()}});
+document.getElementById('orderForm')?.addEventListener('submit',async ev=>{ev.preventDefault();const t=cartText(),form=ev.currentTarget,status=document.getElementById('orderStatus'),btn=document.getElementById('submitOrderBtn');if(!nabSupabaseClient){status.textContent=t.fail;return;}const items=Object.entries(nabCart).map(([id,qty])=>{const p=nabProducts.find(x=>x.id===id),price=getProductPrice(p);if(!p||!Number.isFinite(price)||price<=0)return null;return {product_id:p.id,title:p.title,quantity:Number(qty)||1,unit_price:price,line_total:price*(Number(qty)||1)}}).filter(Boolean);if(!items.length){status.textContent=t.needItems;return;}if(items.length!==Object.keys(nabCart).length){status.textContent=t.needPrice;return;}const customer_name=form.elements.customer_name.value.trim(),customer_phone=form.elements.customer_phone.value.trim(),customer_note=form.elements.customer_note.value.trim();if(customer_name.length<2||customer_phone.length<7){status.textContent=t.fail;return;}const subtotal=items.reduce((sum,item)=>sum+item.line_total,0);const code='NAB-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');btn.disabled=true;status.textContent=t.sending;try{const {error}=await nabSupabaseClient.from('orders').insert({order_code:code,customer_name,customer_phone,note:customer_note,order_items:items,subtotal,discount_total:0,total_amount:subtotal});if(error)throw error;status.textContent=t.success+' '+code;document.getElementById('trackOrderCode').value=code;nabCart={};saveCart();form.reset();}catch(err){console.error('NAB order submission:',err);status.textContent=t.fail;}finally{btn.disabled=false;}});
+document.getElementById('trackOrderBtn')?.addEventListener('click',async()=>{const t=cartText(),code=document.getElementById('trackOrderCode').value.trim(),out=document.getElementById('trackResult');if(!code){out.textContent=t.notFound;return;}if(!nabSupabaseClient){out.textContent=t.trackError;return;}out.textContent=t.trackWait;try{const {data,error}=await nabSupabaseClient.rpc('nab_track_order',{p_order_code:code});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result){out.textContent=t.notFound;return;}const status=t.statuses[result.status]||result.status;out.innerHTML=`<strong>${esc(code)}</strong> — ${esc(status)}${result.total_amount!=null?' · '+esc(formatAfn(result.total_amount)):''}`;}catch(err){console.error('NAB order tracking:',err);out.textContent=t.trackError;}});
+renderFaq();renderCart();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{renderFaq();renderCart()}));
 let nabSupabaseClient=null;
 (async()=>{
  if(!window.supabase||!window.NAB_SUPABASE_URL||window.NAB_SUPABASE_URL.includes('YOUR_'))return;
@@ -371,6 +446,7 @@ let nabSupabaseClient=null;
    const social=[['headInstagram','contactInstagram',settings.social_instagram||'https://www.instagram.com/nabphotography6'],['headTelegram','contactTelegram',settings.social_telegram||'https://t.me/nab49'],['headChannel','contactChannel',settings.social_channel||'https://t.me/nab1393']];social.forEach(([a,b,url])=>{[a,b].forEach(id=>{const el=document.getElementById(id);if(el&&url)el.href=url})});
    if(settings.phone){document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+settings.phone.replace(/[^\d+]/g,''))}
    const wa=(settings.whatsapp||'').replace(/[^\d]/g,'');
+   if(wa)nabFramedWhatsApp=wa;
    if(wa)document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{a.href='https://wa.me/'+wa});
    if(settings.logo_url){const el=document.getElementById('brandLogo');el.innerHTML='<img alt="لوگو" src="'+esc(settings.logo_url)+'" style="width:100%;height:100%;object-fit:contain;border-radius:10px">';}
    if(settings.primary_color)document.documentElement.style.setProperty('--red',settings.primary_color);
@@ -378,10 +454,11 @@ let nabSupabaseClient=null;
   }
   await loadCovers(sb);
   const {data:products}=await sb.from('products').select('*').order('sort_order').order('created_at',{ascending:false});
-  if(products){const wrap=document.querySelector('#shop .cards');if(wrap)wrap.innerHTML=products.map((p,index)=>`<article class="card" data-original-order="${index}" onclick="location.href='product.html?id=${encodeURIComponent(p.id)}'" style="cursor:pointer">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.title)}" style="width:100%;height:190px;object-fit:cover">`:'<div class="product-art">🎁</div>'}<div class="card-body"><h3>${esc(currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title)}</h3><p>${esc(currentLang==='ps'?(p.description_ps||p.description||''):currentLang==='en'?(p.description_en||p.description||''):(p.description||''))}</p><div class="price">${esc(p.price_label||'برای قیمت پیام دهید')}</div><a class="btn" href="product.html?id=${encodeURIComponent(p.id)}">${currentLang==='ps'?'جزئیات او فرمایش':currentLang==='en'?'Details & Order':'مشاهده جزئیات و سفارش'}</a></div></article>`).join('');}
+  if(products){nabProducts=products;const wrap=document.querySelector('#shop .cards');if(wrap)wrap.innerHTML=products.map((p,index)=>`<article class="card" data-original-order="${index}" onclick="location.href='product.html?id=${encodeURIComponent(p.id)}'" style="cursor:pointer">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.title)}" style="width:100%;height:190px;object-fit:cover">`:'<div class="product-art">🎁</div>'}<div class="card-body"><h3>${esc(currentLang==='ps'?(p.title_ps||p.title):currentLang==='en'?(p.title_en||p.title):p.title)}</h3><p>${esc(currentLang==='ps'?(p.description_ps||p.description||''):currentLang==='en'?(p.description_en||p.description||''):(p.description||''))}</p><div class="price">${esc(p.price_label||'برای قیمت پیام دهید')}</div><a class="btn" href="https://wa.me/${(settings?.whatsapp||'93795105115').replace(/[^\d]/g,'')}?text=${encodeURIComponent('سلام، درباره '+p.title+' معلومات می‌خواهم.')}">${currentLang==='ps'?'بیه او فرمایش':currentLang==='en'?'Price & Order':'استعلام و سفارش'}</a></div></article>`).join('');wrap?.querySelectorAll('.card').forEach((card,i)=>addCartButton(card,products[i]));renderCart();}
   sortProducts();syncFeaturedCards();applyProductSearch();
   const {data:media}=await sb.from('media').select('*').order('created_at',{ascending:false});
   if(media){const g=document.querySelector('#gallery .gallery-note');if(g)g.hidden=media.length>0;const target=document.getElementById('liveGallery')||document.createElement('div');target.id='liveGallery';target.className='cards';target.innerHTML=media.map(m=>{const cat=['photo','print','mugshirt','gifts','metal'].includes(m.category)?m.category:'other';const catName={photo:currentLang==='en'?'Portrait photography':currentLang==='ps'?'شخصي عکاسي':'عکاسی پرسنلی',print:currentLang==='en'?'Photo & canvas prints':currentLang==='ps'?'د عکس او شاستي چاپ':'چاپ عکس و شاستی',mugshirt:currentLang==='en'?'Mugs & T-shirts':currentLang==='ps'?'مګ او کمیس':'ماگ و تیشرت',gifts:currentLang==='en'?'Phone cases & custom gifts':currentLang==='ps'?'د موبایل پوښ او ځانګړې ډالۍ':'قاب موبایل و هدایای شخصی',metal:currentLang==='en'?'Metal prints':currentLang==='ps'?'پر فلز چاپ':'چاپ روی فلز',other:currentLang==='en'?'Other work':currentLang==='ps'?'نور کارونه':'سایر نمونه‌کارها'}[cat];return `<article class="card gallery-card" data-category="${cat}">${m.media_type==='video'?`<video src="${esc(m.media_url)}" controls playsinline></video>`:`<img src="${esc(m.media_url)}" alt="${esc(m.title||'Nab Photography portfolio')}" loading="lazy">`}<div class="card-body"><h3>${esc(m.title||'نمونه‌کار عکاسی ناب')}</h3><span class="gallery-category">${catName}</span><p>${esc(m.description||'')}</p><button class="gallery-expand" type="button" data-gallery-expand aria-label="نمایش بزرگ رسانه">⤢ نمایش بزرگ</button></div></article>`}).join('');if(!document.getElementById('liveGallery'))g?.after(target);if(!media.length&&g)g.hidden=false;applyGalleryFilter(activeGalleryCategory)}
+  await loadNabFramedPhotos(sb);
  }catch(e){console.warn('NAB dynamic content:',e)}
 })();
 syncFeaturedCards();
@@ -390,110 +467,9 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 const galleryViewer=document.createElement('div');galleryViewer.className='media-viewer';galleryViewer.id='galleryViewer';galleryViewer.setAttribute('role','dialog');galleryViewer.setAttribute('aria-modal','true');galleryViewer.setAttribute('aria-label','نمایش بزرگ نمونه‌کار');galleryViewer.innerHTML='<div class="media-viewer-inner"><button class="media-viewer-close" type="button" aria-label="بستن">×</button><div class="media-viewer-content"></div></div>';document.body.appendChild(galleryViewer);
 function closeGalleryViewer(){galleryViewer.classList.remove('open');const content=galleryViewer.querySelector('.media-viewer-content');content.innerHTML='';document.body.style.overflow='';}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-gallery-expand]');if(!btn)return;const card=btn.closest('.gallery-card');const media=card?.querySelector('img,video');if(!media)return;const content=galleryViewer.querySelector('.media-viewer-content');content.innerHTML='';const clone=document.createElement(media.tagName.toLowerCase());clone.src=media.currentSrc||media.src; if(media.tagName==='VIDEO'){clone.controls=true;clone.autoplay=true;clone.playsInline=true;}else{clone.alt=media.alt||'Nab Photography portfolio';}content.appendChild(clone);galleryViewer.classList.add('open');document.body.style.overflow='hidden';});
-galleryViewer.addEventListener('click',e=>{if(e.target===galleryViewer||e.target.closest('.media-viewer-close'))closeGalleryViewer();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGalleryViewer();});<section id="framedPhotosSection" class="section">
-  <div class="section-heading">
-    <span class="eyebrow">چاپ عکس و قاب</span>
-    <h2>عکس‌های چوکاتی</h2>
-    <p>اندازه و نوع چاپ مورد نظرت را انتخاب کن.</p>
-  </div>
-
-  <div id="framedPhotosList" class="framed-photos-grid">
-    <p>در حال بارگذاری اندازه‌ها...</p>
-  </div>
-</section>
+galleryViewer.addEventListener('click',e=>{if(e.target===galleryViewer||e.target.closest('.media-viewer-close'))closeGalleryViewer();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGalleryViewer();});
 </script>
 <footer><div class="container">© عکاسی ناب | Nab Photography — هرات، افغانستان</div></footer>
 <a class="btn floating" href="https://wa.me/93795105115">واتساپ</a>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase-config.js"></script><script>
-(async function () {
-  const list = document.getElementById('framedPhotosList');
-
-  try {
-    if (!window.supabase || !window.NAB_SUPABASE_URL || !window.NAB_SUPABASE_ANON_KEY) {
-      throw new Error('اتصال Supabase برقرار نیست.');
-    }
-
-    const db = window.supabase.createClient(
-      window.NAB_SUPABASE_URL,
-      window.NAB_SUPABASE_ANON_KEY
-    );
-
-    const { data, error } = await db
-      .from('framed_photos')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true });
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      list.innerHTML = '<p>فعلاً اندازه‌ای ثبت نشده است.</p>';
-      return;
-    }
-
-    const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-    })[c]);
-
-    list.innerHTML = data.map((item, index) => {
-      const images = Array.isArray(item.sample_images) ? item.sample_images : [];
-      const imageUrls = images.map(img => {
-        if (typeof img === 'string') {
-          if (img.startsWith('http')) return img;
-          return db.storage.from('nab-media').getPublicUrl(img).data.publicUrl;
-        }
-        if (img?.url) return img.url;
-        if (img?.publicUrl) return img.publicUrl;
-        if (img?.path) return db.storage.from('nab-media').getPublicUrl(img.path).data.publicUrl;
-        return '';
-      }).filter(Boolean);
-
-      const prices = [
-        { value: 'with_frame', label: 'با قاب', price: item.price_with_frame },
-        { value: 'without_frame', label: 'بدون قاب', price: item.price_without_frame },
-        { value: 'shasi', label: 'چاپ روی شاسی', price: item.price_on_shasi }
-      ];
-
-      return `
-        <div class="framed-photo-card">
-          <h3>${safe(item.title || item.size || 'چاپ عکس')}</h3>
-          ${item.description ? `<p>${safe(item.description)}</p>` : ''}
-          ${imageUrls.map(url => `<img src="${safe(url)}" alt="نمونه قاب عکس" loading="lazy">`).join('')}
-          <label>نوع چاپ را انتخاب کنید:</label>
-          <select id="frame-option-${index}" onchange="updateFramePrice(${index})">
-            ${prices.map(p => `
-              <option value="${p.value}" data-price="${safe(p.price)}">
-                ${p.label} - ${safe(p.price)} افغانی
-              </option>
-            `).join('')}
-          </select>
-          <p id="frame-price-${index}">قیمت: ${safe(prices[0].price)} افغانی</p>
-          <button class="framed-order-btn" onclick="orderFramedPhoto(${index}, '${safe(item.size || item.title || 'چاپ عکس')}')">
-            سفارش از واتساپ
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    window.updateFramePrice = function(index) {
-      const select = document.getElementById('frame-option-' + index);
-      const price = select.options[select.selectedIndex].dataset.price;
-      document.getElementById('frame-price-' + index).textContent =
-        'قیمت: ' + price + ' افغانی';
-    };
-
-    window.orderFramedPhoto = function(index, size) {
-      const select = document.getElementById('frame-option-' + index);
-      const option = select.options[select.selectedIndex];
-      const message = `سلام، می‌خواهم عکس سفارش بدهم.\nاندازه: ${size}\nنوع چاپ: ${option.text}\nقیمت: ${option.dataset.price} افغانی`;
-      window.open('https://wa.me/93795105115?text=' + encodeURIComponent(message), '_blank');
-    };
-
-  } catch (error) {
-    console.error(error);
-    list.innerHTML = '<p>بارگذاری اندازه‌ها با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.</p>';
-  }
-})();
-</script></body>
+</body>
 </html>
