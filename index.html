@@ -112,6 +112,14 @@
   .framed-order{width:100%;border:0;cursor:pointer}
   .framed-empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #80683e;border-radius:14px;color:var(--muted)}
   .framed-card{cursor:pointer;transition:.2s}.framed-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .framed-preview{height:190px;margin:-18px -18px 14px;overflow:hidden;background:#08090b;border-radius:16px 16px 0 0;border-bottom:1px solid rgba(216,181,107,.22)}
+  .framed-preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+  .framed-card:hover .framed-preview img{transform:scale(1.045)}
+  .framed-preview-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--gold2);font-size:42px}
+  .framed-preview-empty small{font-size:12px;color:var(--muted)}
+  .framed-open-detail{line-height:1.7}
+  @media(max-width:560px){.framed-preview{height:210px}}
+
   .framed-card .framed-description,.framed-card .framed-gallery,.framed-card .framed-select-label,.framed-card .framed-select,.framed-card .framed-current-price,.framed-card .framed-order{display:none!important}
   .framed-open-detail{display:block;width:100%;margin-top:14px;border:1px solid var(--gold);background:#211d15;color:var(--gold2);border-radius:9px;padding:11px;font:inherit;cursor:pointer}
   .framed-detail-page{margin-top:20px;padding:22px;border:1px solid rgba(216,181,107,.3);border-radius:18px;background:linear-gradient(145deg,#191b20,#101114)}
@@ -383,7 +391,11 @@ function renderNabFramedPhotos(){
  box.innerHTML=nabFramedRows.map(row=>{
   const size=String(row.size_label||row.size||'');
   const heading=row.title||size;
-  return `<article class="framed-card" data-framed-card="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(heading)} ${esc(size)}"><h3>${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div><button class="framed-open-detail" type="button" data-framed-open="${esc(row.id)}">${currentLang==='en'?'View details':currentLang==='ps'?'تفصیل وګورئ':'مشاهده جزئیات و عکس‌ها'}</button></article>`;
+  const imgs=nabFramedImages(row);
+  const preview=imgs.length
+   ? `<div class="framed-preview"><img src="${esc(imgs[0])}" alt="${esc(heading)}" loading="lazy"></div>`
+   : `<div class="framed-preview framed-preview-empty"><span>🖼️</span><small>${currentLang==='en'?'Photo sample':currentLang==='ps'?'د عکس نمونه':'عکس نمونه'}</small></div>`;
+  return `<article class="framed-card" data-framed-card="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(heading)} ${esc(size)}">${preview}<h3>${esc(heading)}</h3><div class="framed-size">${t.size}: ${esc(size)}</div><button class="framed-open-detail" type="button" data-framed-open="${esc(row.id)}">${currentLang==='en'?'View photos & details':currentLang==='ps'?'عکسونه او تفصیل وګورئ':'مشاهده جزئیات و عکس‌ها'}</button></article>`;
  }).join('');
  const detail=document.getElementById('framedDetailPage');if(detail)detail.hidden=true;box.hidden=false;
 }
