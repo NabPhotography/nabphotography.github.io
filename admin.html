@@ -452,24 +452,36 @@ await loadProductMedia(pid);
 
 $('uploadProductMedia').onclick=async()=>{
 const b=$('uploadProductMedia');b.disabled=true;
+const uploadedPaths=[];
 try{
 const pid=$('editProductId').value;
 const files=Array.from($('productMediaFiles').files);
 if(!pid||!files.length)throw Error('محصول و فایل‌ها را انتخاب کنید.');
+
+// ستون sort_order در دیتابیس integer است؛ از Date.now() که ۱۳ رقمی است استفاده نمی‌کنیم.
+const {data:existing,error:listError}=await sb.from('product_media')
+.select('sort_order').eq('product_id',pid)
+.order('sort_order',{ascending:false}).limit(1);
+if(listError)throw listError;
+let nextOrder=Number(existing?.[0]?.sort_order??0)+1;
+
 for(const f of files){
 const up=await upload(f);
+uploadedPaths.push(up.path);
 const {error}=await sb.from('product_media').insert({
 product_id:pid,media_url:up.url,storage_path:up.path,
 media_type:f.type.startsWith('video/')?'video':'image',
-sort_order:Date.now()
+sort_order:nextOrder++
 });
 if(error)throw error;
 }
 $('productMediaFiles').value='';
-say('productMediaMsg','فایل‌ها آپلود شدند.');
+say('productMediaMsg','فایل‌ها با موفقیت آپلود و ثبت شدند.');
 await loadProductMedia(pid);
-}catch(e){say('productMediaMsg','خطا: '+e.message)}
-finally{b.disabled=false}
+}catch(e){
+if(uploadedPaths.length)await sb.storage.from(BUCKET).remove(uploadedPaths);
+say('productMediaMsg','خطا: '+e.message);
+}finally{b.disabled=false}
 };
 
 $('uploadBtn').onclick=async()=>{
