@@ -76,6 +76,7 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 <button class="btn" data-tab="media">گالری عکس و ویدیو</button>
 <button class="btn" data-tab="covers">کاور اسلایدشو</button>
 <button class="btn" data-tab="reviews">نظرات مشتریان</button>
+<button class="btn" data-tab="services">مدیریت خدمات</button>
 <button class="btn" data-tab="framed">عکس‌های چوکاتی</button>
 </div>
 
@@ -185,6 +186,14 @@ h1,h2,h3,.brand,.btn{font-family:Lalezar,Tahoma,Arial,sans-serif}
 <div id="reviewsAdminList" class="muted">در حال بارگذاری…</div>
 </div>
 
+<div id="services" class="tab box">
+<h2>مدیریت خدمات سایت</h2>
+<p class="muted">وضعیت هر خدمت را با یک تیک فعال یا متوقف کن. خدمات متوقف‌شده همچنان برای مطالعه در سایت نمایش داده می‌شوند، اما دکمه درخواست واتساپ ندارند.</p>
+<div id="servicesAdminList" class="muted">در حال بارگذاری خدمات…</div>
+<button class="btn secondary" id="refreshServices">به‌روزرسانی فهرست خدمات</button>
+<div id="servicesAdminMsg" class="msg hidden"></div>
+</div>
+
 <div id="framed" class="tab box">
 <h2>مدیریت عکس‌های چوکاتی</h2>
 <p class="muted">برای هر اندازه چند عکس نمونه قاب اضافه کن. عکس‌های قبلی هنگام ویرایش حفظ می‌شوند.</p>
@@ -251,6 +260,23 @@ await loadReviews();
 };
 $('refreshReviews').onclick=loadReviews;
 
+const serviceNames={
+ 'passport-registration':'ثبت‌نام آنلاین پاسپورت افغانستان','electronic-tazkira':'ثبت‌نام تذکره الکترونیکی','iran-visa':'صفحه اصلی ویزای ایران','iran-tourist':'ویزای سیاحتی ایران','iran-medical':'ویزای درمانی ایران','iran-air-tourist':'ویزای هوایی سیاحتی ایران','iran-work':'ویزای کاری ایران','us-diversity-visa':'ثبت‌نام گرین کارت آمریکا','cv-design':'طراحی و ساخت CV','portrait-photo':'عکاسی پرسنلی و عکس اسناد','printing-copy':'چاپ عکس و خدمات کاپی'
+};
+async function loadServicesAdmin(){
+ const box=$('servicesAdminList');box.textContent='در حال بارگذاری…';
+ const {data,error}=await sb.from('site_services').select('slug,parent_slug,is_active,sort_order').order('sort_order',{ascending:true});
+ if(error){box.textContent='خطا: '+error.message+' | اگر جدول خدمات ساخته نشده، فایل nab_services_setup.sql را در SQL Editor اجرا کنید.';return;}
+ if(!data?.length){box.textContent='هیچ خدمتی ثبت نشده است.';return;}
+ box.innerHTML=data.map(row=>`<div class="item"><div class="grow"><b>${esc(serviceNames[row.slug]||row.slug)}</b><small>${row.parent_slug?'زیرمجموعه ویزای ایران':'خدمت اصلی'} — ${row.is_active?'فعال':'متوقف'}</small></div>${row.parent_slug==='iran-visa'?`<label style="display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" ${row.is_active?'checked':''} onchange="setServiceStatus('${row.slug}',this.checked)"> فعال باشد</label>`:`<span class="muted">وضعیت ثابت</span>`}</div>`).join('');
+}
+window.setServiceStatus=async(slug,on)=>{
+ const {error}=await sb.from('site_services').update({is_active:on,updated_at:new Date().toISOString()}).eq('slug',slug);
+ if(error){say('servicesAdminMsg','خطا در تغییر وضعیت: '+error.message);await loadServicesAdmin();return;}
+ say('servicesAdminMsg','وضعیت خدمت ذخیره شد.');await loadServicesAdmin();
+};
+$('refreshServices').onclick=loadServicesAdmin;
+
 function configured(){
 return !!(window.NAB_SUPABASE_URL&&window.NAB_SUPABASE_ANON_KEY&&window.supabase);
 }
@@ -301,6 +327,7 @@ b.onclick=()=>{
 document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
 document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
 if(b.dataset.tab==='framed')loadFramed();
+if(b.dataset.tab==='services')loadServicesAdmin();
 };
 });
 
@@ -323,7 +350,7 @@ return;
 hide('loginMsg');
 $('loginBox').classList.add('hidden');
 $('dashboard').classList.remove('hidden');
-await Promise.all([loadSettings(),refreshLists(),loadCovers(),loadReviews()]);
+await Promise.all([loadSettings(),refreshLists(),loadCovers(),loadReviews(),loadServicesAdmin()]);
 }catch(e){
 say('loginMsg','خطا در بررسی مدیر: '+e.message);
 }finally{dashboardLoading=false}
@@ -452,36 +479,24 @@ await loadProductMedia(pid);
 
 $('uploadProductMedia').onclick=async()=>{
 const b=$('uploadProductMedia');b.disabled=true;
-const uploadedPaths=[];
 try{
 const pid=$('editProductId').value;
 const files=Array.from($('productMediaFiles').files);
 if(!pid||!files.length)throw Error('محصول و فایل‌ها را انتخاب کنید.');
-
-// ستون sort_order در دیتابیس integer است؛ از Date.now() که ۱۳ رقمی است استفاده نمی‌کنیم.
-const {data:existing,error:listError}=await sb.from('product_media')
-.select('sort_order').eq('product_id',pid)
-.order('sort_order',{ascending:false}).limit(1);
-if(listError)throw listError;
-let nextOrder=Number(existing?.[0]?.sort_order??0)+1;
-
 for(const f of files){
 const up=await upload(f);
-uploadedPaths.push(up.path);
 const {error}=await sb.from('product_media').insert({
 product_id:pid,media_url:up.url,storage_path:up.path,
 media_type:f.type.startsWith('video/')?'video':'image',
-sort_order:nextOrder++
+sort_order:Date.now()
 });
 if(error)throw error;
 }
 $('productMediaFiles').value='';
-say('productMediaMsg','فایل‌ها با موفقیت آپلود و ثبت شدند.');
+say('productMediaMsg','فایل‌ها آپلود شدند.');
 await loadProductMedia(pid);
-}catch(e){
-if(uploadedPaths.length)await sb.storage.from(BUCKET).remove(uploadedPaths);
-say('productMediaMsg','خطا: '+e.message);
-}finally{b.disabled=false}
+}catch(e){say('productMediaMsg','خطا: '+e.message)}
+finally{b.disabled=false}
 };
 
 $('uploadBtn').onclick=async()=>{
